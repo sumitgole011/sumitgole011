@@ -695,3 +695,28 @@ kbd {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* The hero uses the warm light and fine contour lines of a printed atlas. */
+.hero {
+  background: radial-gradient(ellipse at 78% 8%, #416753 0, transparent 57%), var(--hero-background);
+}
+.hero::before {
+  background-image: repeating-radial-gradient(ellipse at 7% 110%, transparent 0 36px, #f0efcc20 37px, transparent 38px 56px);
+  background-size: auto;
+  mask-image: linear-gradient(105deg, #0009, transparent 55%, #000);
+}
+.hero h1 em { color: var(--signal); }
+.trace { border-radius: 1.1rem; }
+.project-directory > summary { color: var(--ink); font-family: var(--display); font-size: 1.55rem; }
+.project-directory[open] > summary { margin-bottom: 1.25rem; }
+.project-media { perspective: 42rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-focus="true"]) .project-media > :is(img, dl) {
+    transition: transform .42s cubic-bezier(.22,.8,.25,1);
+  }
+  :root:not([data-focus="true"]) .project-media:hover > :is(img, dl) {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.07);
+  }
+  :root:not([data-focus="true"]) .button { transition: translate .2s ease, background-color .2s ease; }
+  :root:not([data-focus="true"]) .button:hover { translate: 0 -2px; }
+}

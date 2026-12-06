@@ -10,8 +10,8 @@
   <meta property="og:title" content="Sumit Gole | Applied AI and Python">
   <meta property="og:description" content="Selected work in retrieval, backend development, and analytics.">
   <link rel="canonical" href="https://sumitgole011.github.io/sumitgole011/">
-  <link rel="stylesheet" href="styles.css?v=970356e0b8">
-  <script src="portfolio.js?v=56d132aa67" defer></script>
+  <link rel="stylesheet" href="styles.css?v=687c47addf">
+  <script src="portfolio.js?v=79c5d6f206" defer></script>
   <title>Sumit Gole | Applied AI and Python</title>
 </head>
 <body>
@@ -21,7 +21,6 @@
       <a class="brand" href="#home" aria-label="Sumit Gole, home"><span class="brand-mark" aria-hidden="true">SG</span><span class="brand-name">Sumit Gole</span></a>
       <nav aria-label="Main navigation">
         <a href="#projects">Work</a>
-        <a href="#index">Index</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -39,24 +38,24 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="shell hero-inner">
       <div class="hero-intro">
-        <p class="hero-role">Applied AI &amp; Python backend</p>
+        <p class="hero-role">Applied AI &amp; Python developer</p>
         <h1 id="hero-title">Sumit <em>Gole<span>.</span></em></h1>
-        <p class="hero-lead">I build document Q&amp;A apps that cite their sources and Python APIs that manage access to shared work.</p>
+        <p class="hero-lead">Hi, I’m Sumit. I build AI apps that show where their answers come from, and tools that help people plan trips, book appointments, and work together.</p>
         <div class="actions">
           <a class="button button-primary" href="#projects">Explore my work</a>
           <a class="button button-secondary" href="https://github.com/sumitgole011">GitHub</a>
         </div>
-        <p class="hero-note">Previously at Ethara AI.</p>
+        <p class="hero-note">At Ethara AI, I checked AI answers for accuracy.</p>
       </div>
 
       <section class="trace" aria-labelledby="trace-title">
         <div class="trace-heading">
-          <h2 id="trace-title">RAG request trace</h2>
-          <a href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo">Watch the recorded demo</a>
+          <h2 id="trace-title">How does my chatbot answer?</h2>
+          <a href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo">Watch the demo</a>
         </div>
         <div class="scenario-switch" role="group" aria-label="Demo questions">
-          <button type="button" data-scenario="booklet" aria-pressed="true">From the booklet</button>
-          <button type="button" data-scenario="outside" aria-pressed="false">Outside the documents</button>
+          <button type="button" data-scenario="booklet" aria-pressed="true">Ask about relaxation</button>
+          <button type="button" data-scenario="outside" aria-pressed="false">Ask about Mars</button>
         </div>
         <p id="trace-question" class="trace-question">What kind of setting is suggested for practising relaxation?</p>
 
@@ -65,17 +64,17 @@
           <div class="trace-stack" role="group" aria-label="Request stages">
             <button class="trace-layer layer-retrieve" type="button" data-stage="0" aria-pressed="false">
               <span class="layer-light" aria-hidden="true"></span>
-              <span class="layer-name">Retrieve</span>
+              <span class="layer-name">Find a passage</span>
               <span class="layer-tech">TF-IDF + MiniLM</span>
             </button>
             <button class="trace-layer layer-draft" type="button" data-stage="1" aria-pressed="false">
               <span class="layer-light" aria-hidden="true"></span>
-              <span class="layer-name">Draft</span>
+              <span class="layer-name">Write an answer</span>
               <span class="layer-tech">Groq</span>
             </button>
             <button class="trace-layer layer-verify" type="button" data-stage="2" aria-pressed="true">
               <span class="layer-light" aria-hidden="true"></span>
-              <span class="layer-name">Verify</span>
+              <span class="layer-name">Check the quote</span>
               <span class="layer-tech">Source text</span>
             </button>
           </div>
@@ -100,7 +99,7 @@
     <section class="shell section work-section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title" tabindex="-1">Selected projects</h2>
-        <a class="text-link" href="https://github.com/sumitgole011#projects">GitHub project index</a>
+        <a class="text-link" href="https://github.com/sumitgole011?tab=repositories">All repositories</a>
       </div>
       <div class="project-toolbar" id="project-toolbar" hidden>
         <div class="filters" role="group" aria-label="Filter projects">
@@ -119,8 +118,8 @@
           <div class="project-inner">
             <p class="stack-label">Flask · MiniLM · Groq</p>
             <h3>Mental Health Buddy</h3>
-            <p>Document Q&amp;A with verified quotations and a fallback when the documents lack evidence.</p>
-            <a class="project-proof" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot/blob/main/docs/retrieval-evaluation.md">8 of 10 top-two hits in the retrieval pilot</a>
+            <p>Ask a question, then read the passage behind the answer. If the documents don’t cover it, the chatbot says so.</p>
+            <a class="project-proof" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot/blob/main/docs/retrieval-evaluation.md">Read the 10-question experiment</a>
             <div class="project-actions">
               <a class="button button-secondary" data-case="mental-health" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot">Case study</a>
               <a class="text-link" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo">Watch the demo</a>
@@ -135,7 +134,7 @@
           <div class="project-inner">
             <p class="stack-label">React · TypeScript · Cloudflare D1</p>
             <h3>AURA Salon Booking</h3>
-            <p>Booking, billing, and staff workflows backed by one transaction for each reserved appointment.</p>
+            <p>Pick a service and see which appointments fit. AURA reserves the whole time slot, even for a longer treatment.</p>
             <a class="project-proof" href="https://github.com/sumitgole011/aura-salon-booking/actions/runs/44977663187">27 API checks passed in CI</a>
             <div class="project-actions">
               <a class="button button-secondary" data-case="aura" href="https://github.com/sumitgole011/aura-salon-booking">Case study</a>
@@ -155,7 +154,7 @@
           <div class="project-inner">
             <p class="stack-label">Python · LangGraph · Streamlit</p>
             <h3>Multi-modal Travel Agent</h3>
-            <p>Routes destination questions between a local index and web search. Adds weather and images.</p>
+            <p>Paris or Lisbon? Follow a trip from the first search to a plan with places, pictures, and a forecast.</p>
             <a class="project-proof" href="https://github.com/sumitgole011/Multi-modal-travel-agent/actions/runs/45011123568">6 checks passed in CI</a>
             <div class="project-actions">
               <a class="button button-secondary" data-case="travel" href="https://github.com/sumitgole011/Multi-modal-travel-agent">Case study</a>
@@ -175,7 +174,7 @@
           <div class="project-inner">
             <p class="stack-label">Python · Flask · SQLAlchemy</p>
             <h3>Team Task Manager</h3>
-            <p>Project and task APIs with role checks, signup validation, and transactional writes.</p>
+            <p>Give a teammate a task, set a deadline, and decide who can change it.</p>
             <a class="project-proof" href="https://github.com/sumitgole011/Team-task-Manager/actions/runs/44977768708">22 tests passed in CI</a>
             <div class="project-actions">
               <a class="button button-secondary" data-case="tasks" href="https://github.com/sumitgole011/Team-task-Manager">Case study</a>
@@ -191,7 +190,7 @@
           <div class="project-inner">
             <p class="stack-label">Python · Power BI · DAX</p>
             <h3>Industry Analytics</h3>
-            <p>Four filterable dashboards for SaaS, banking, healthcare, and supply chain.</p>
+            <p>Explore four sample businesses. Start with the SaaS dashboard and see how churn changes between customer groups.</p>
             <a class="project-proof" href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio/actions/runs/45029922315">Synthetic dataset checks passed</a>
             <div class="project-actions">
               <a class="button button-secondary" data-case="analytics" href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio">Case study</a>
@@ -212,8 +211,10 @@
       </details>
     </section>
 
-    <section class="index-section" id="index" aria-labelledby="index-title">
+    <section class="index-section" id="index" aria-label="Project index">
       <div class="shell">
+        <details class="project-directory">
+        <summary>Browse the full project index</summary>
         <div class="index-heading">
           <h2 id="index-title">Project index</h2>
           <p>Open a case study to find its demo, implementation, and test results.</p>
@@ -244,6 +245,7 @@
             <span class="index-name">Go Mart Sales Analysis</span><span class="index-area">Analytics</span><span class="index-evidence">Excel dashboard screenshot and dataset credit</span>
           </a></li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -251,7 +253,7 @@
       <section id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <div class="experience-list">
-          <article><h3>Ethara AI</h3><p>Internship work on LLM workflows, prompt iterations, and response quality review.</p><a class="text-link" href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a></article>
+          <article><h3>Ethara AI</h3><p>I tested prompts and reviewed AI answers for accuracy.</p><a class="text-link" href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a></article>
           <article><h3>Punha</h3><p>Generative AI work with agents, retrieval pipelines, and Python API integrations.</p><a class="text-link" href="https://llm-architect-hub.lovable.app/#experience">Portfolio notes</a></article>
           <article><h3>CipherBytes Technologies</h3><p>Web application development and frontend implementation.</p><a class="text-link" href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a></article>
         </div>
@@ -278,7 +280,7 @@
     <div class="shell section about-grid">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
-        <p>I studied computer science at the Institute of Technology and Management in Gwalior. I’m interested in the part of building AI apps where you can trace an answer back to evidence and measure whether the right information was retrieved.</p>
+        <p>I studied computer science at the Institute of Technology and Management in Gwalior. My favorite part of building an AI app is testing a simple question: can I find the source behind its answer?</p>
         <a class="text-link" href="https://github.com/sumitgole011?tab=repositories">Browse all repositories</a>
       </section>
       <section id="creative" aria-labelledby="creative-title">

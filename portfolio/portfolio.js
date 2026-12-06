@@ -218,6 +218,18 @@ viewport.addEventListener("pointerleave", event => {
 
 const grid = document.getElementById("project-grid");
 const projects = [...grid.querySelectorAll("[data-category]")];
+const tiltPointer = matchMedia("(hover: hover) and (pointer: fine)");
+grid.addEventListener("pointermove", event => {
+  if (!tiltPointer.matches || motionPreference.matches || root.dataset.focus === "true") return;
+  const preview = event.target.closest(".project-media");
+  if (!preview) return;
+  const rect = preview.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  preview.style.setProperty("--tilt-x", (-8 * y).toFixed(2) + "deg");
+  preview.style.setProperty("--tilt-y", (8 * x).toFixed(2) + "deg");
+});
+
 const projectCount = document.getElementById("project-count");
 const filters = [...document.querySelectorAll("button[data-filter]")];
 
@@ -227,7 +239,10 @@ filters.forEach(filter => filter.addEventListener("click", () => {
   let visible = 0;
   projects.forEach(project => {
     project.hidden = selected !== "all" && project.dataset.category !== selected;
-    if (!project.hidden) visible += 1;
+    if (!project.hidden) {
+      visible += 1;
+      showOnArrival(project, 8, 280);
+    }
   });
   filters.forEach(button => button.setAttribute("aria-pressed", String(button === filter)));
   projectCount.textContent = visible + (visible === 1 ? " project" : " projects");
