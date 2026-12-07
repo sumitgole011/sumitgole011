@@ -76,7 +76,7 @@ if ("IntersectionObserver" in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       arrivals.unobserve(entry.target);
-      showOnArrival(entry.target, 12, 430);
+      showOnArrival(entry.target, 30, 650);
     }
   }, { threshold: .16 });
   document.querySelectorAll(".section-heading, .project-card, .index-heading, .work-notes section")
@@ -85,6 +85,8 @@ if ("IntersectionObserver" in window) {
 
 const navLinks = [...document.querySelectorAll(".site-header nav a[href^='#']")];
 const chapters = navLinks.map(link => document.getElementById(link.hash.slice(1)));
+const studio = document.querySelector(".studio-home");
+const scene = studio.querySelector(".studio-scene");
 const readingProgress = document.getElementById("reading-progress");
 let readingFrame;
 
@@ -93,6 +95,11 @@ function updateReading() {
   const extent = root.scrollHeight - innerHeight;
   const fraction = extent > 0 ? Math.max(0, Math.min(1, scrollY / extent)) : 0;
   readingProgress.style.transform = "scaleX(" + fraction + ")";
+  if (!motionPreference.matches && root.dataset.focus !== "true") {
+    const progress = Math.max(0, Math.min(1, scrollY / studio.offsetHeight));
+    scene.style.setProperty("--scroll-lift", (progress * -56).toFixed(1) + "px");
+    scene.style.setProperty("--scroll-pitch", (progress * 14).toFixed(2) + "deg");
+  }
   let active = -1;
   let closest = -Infinity;
   const boundary = document.querySelector(".site-header").offsetHeight + 36;
@@ -119,17 +126,29 @@ window.addEventListener("scroll", scheduleReading, { passive: true });
 window.addEventListener("resize", scheduleReading);
 scheduleReading();
 
-const scene = document.querySelector(".studio-scene");
-scene.addEventListener("pointermove", event => {
-  if (event.pointerType !== "mouse" || motionPreference.matches || root.dataset.focus === "true") return;
-  const bounds = scene.getBoundingClientRect();
-  scene.style.setProperty("--desk-turn", ((event.clientX - bounds.left) / bounds.width * 8 - 4) + "deg");
-  scene.style.setProperty("--desk-rise", ((event.clientY - bounds.top) / bounds.height * -5 + 2.5) + "deg");
-});
-scene.addEventListener("pointerleave", () => {
+function tiltDesk(event) {
+  if (motionPreference.matches || root.dataset.focus === "true") return;
+  const bounds = studio.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  scene.style.setProperty("--desk-turn", (x * 24).toFixed(2) + "deg");
+  scene.style.setProperty("--desk-rise", (y * -14).toFixed(2) + "deg");
+}
+
+function centerDesk() {
   scene.style.removeProperty("--desk-turn");
   scene.style.removeProperty("--desk-rise");
+}
+
+studio.addEventListener("pointermove", tiltDesk);
+studio.addEventListener("pointerdown", tiltDesk);
+studio.addEventListener("pointerleave", centerDesk);
+studio.addEventListener("pointercancel", centerDesk);
+studio.addEventListener("pointerup", event => {
+  if (event.pointerType !== "mouse") centerDesk();
 });
+motionPreference.addEventListener?.("change", scheduleReading);
+focusSwitch.addEventListener("click", scheduleReading);
 
 const traces = {
   booklet: {

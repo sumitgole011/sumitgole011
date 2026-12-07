@@ -774,8 +774,17 @@ kbd {
 .demo-lab { margin-top: 2rem; }
 .demo-lab .trace { max-width: 46rem; margin: 1rem auto 2rem; }
 .contact { padding-block: clamp(3.5rem,7vw,7rem); }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  :root:not([data-focus="true"]) .studio-scene img { transform: rotateY(var(--desk-turn,0deg)) rotateX(var(--desk-rise,0deg)); transition: transform .45s ease-out; }
+@keyframes desk-float {
+  0%, 100% { translate: 0 4px; }
+  50% { translate: 0 -9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-focus="true"]) .studio-scene img {
+    animation: desk-float 4.8s ease-in-out infinite;
+    transform: translateY(var(--scroll-lift, 0px)) rotateY(var(--desk-turn, 0deg))
+      rotateX(calc(var(--desk-rise, 0deg) + var(--scroll-pitch, 0deg)));
+    transition: transform .22s ease-out;
+  }
 }
 @media (max-width: 45rem) {
   .studio-home { min-height: min(43rem,85svh); }
