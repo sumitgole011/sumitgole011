@@ -114,17 +114,7 @@ p { margin-bottom: 1rem; }
   text-decoration: none;
   letter-spacing: -.025em;
 }
-.brand-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: 7px;
-  background: var(--primary-fill);
-  color: var(--primary-ink);
-  font: 700 .73rem var(--mono);
-  letter-spacing: 0;
-}
+
 .site-header nav { display: flex; justify-content: center; gap: clamp(.65rem, 2.2vw, 1.8rem); }
 .site-header nav a {
   padding: .55rem 0;
@@ -736,7 +726,13 @@ kbd {
   --index-background: #32283d; --technical-background: #312939; --technical-line: #665771;
 }
 .site-header { background: var(--canvas); border: 0; }
-.brand-mark { border-radius: 50% 50% 48% 20%; transform: rotate(-7deg); font-family: var(--display); font-size: 1.1rem; }
+.brand-portrait {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+}
 .brand-name { font-family: var(--display); font-size: 1.32rem; }
 .utility, .button, .filters button { border-radius: 2rem; }
 .studio-home { min-height: calc(94svh - 4.25rem); display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; padding: clamp(1.6rem,4vw,4rem) var(--gutter) 1.5rem; }
