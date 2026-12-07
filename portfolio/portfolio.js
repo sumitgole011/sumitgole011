@@ -19,7 +19,7 @@ function applyTheme(theme) {
   root.dataset.theme = dark ? "dark" : "light";
   themeSwitch.textContent = dark ? "Light" : "Dark";
   themeSwitch.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#19221e" : "#f3eee5";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#1b1723" : "#f0edfb";
 }
 
 let selectedTheme = readPreference("theme");
@@ -68,7 +68,7 @@ function showOnArrival(element, offset, duration, delay = 0) {
 
 if (!location.hash || location.hash === "#home") {
   showOnArrival(document.querySelector(".hero-intro"), 14, 580);
-  showOnArrival(document.querySelector(".trace"), 18, 620, 65);
+  showOnArrival(document.querySelector(".studio-scene"), 18, 620, 65);
 }
 
 if ("IntersectionObserver" in window) {
@@ -118,6 +118,18 @@ function scheduleReading() {
 window.addEventListener("scroll", scheduleReading, { passive: true });
 window.addEventListener("resize", scheduleReading);
 scheduleReading();
+
+const scene = document.querySelector(".studio-scene");
+scene.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse" || motionPreference.matches || root.dataset.focus === "true") return;
+  const bounds = scene.getBoundingClientRect();
+  scene.style.setProperty("--desk-turn", ((event.clientX - bounds.left) / bounds.width * 8 - 4) + "deg");
+  scene.style.setProperty("--desk-rise", ((event.clientY - bounds.top) / bounds.height * -5 + 2.5) + "deg");
+});
+scene.addEventListener("pointerleave", () => {
+  scene.style.removeProperty("--desk-turn");
+  scene.style.removeProperty("--desk-rise");
+});
 
 const traces = {
   booklet: {
