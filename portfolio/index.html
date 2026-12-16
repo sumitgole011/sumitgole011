@@ -13,6 +13,10 @@
   <meta property="og:url" content="https://sumitgole011.github.io/sumitgole011/">
   <meta property="og:image" content="https://sumitgole011.github.io/sumitgole011/assets/sumit.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sumit Gole | Applied AI &amp; Python Developer">
+  <meta name="twitter:description" content="I build AI tools that show their sources.">
+  <meta name="twitter:image" content="https://sumitgole011.github.io/sumitgole011/assets/sumit.webp">
+  <meta property="og:image:alt" content="Portrait of Sumit Gole">
   <link rel="canonical" href="https://sumitgole011.github.io/sumitgole011/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='40' height='40' rx='8' fill='%23F08A80'/%3E%3Crect x='54' y='6' width='40' height='40' rx='8' fill='%23E1141A'/%3E%3Crect x='6' y='54' width='40' height='40' rx='8' fill='%23E1141A'/%3E%3Crect x='54' y='54' width='40' height='40' rx='8' fill='%239A0B10'/%3E%3C/svg%3E">
   <script>
@@ -21,7 +25,7 @@
       document.documentElement.classList.add('js');
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
     })();
   </script>
@@ -45,7 +49,7 @@
 
   <!-- Fixed chrome -->
   <header class="chrome">
-    <button class="pill pill-menu" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu-overlay">
+    <button class="pill pill-menu" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu-overlay" aria-expanded="false">
       <span class="burger" aria-hidden="true"><i></i><i></i></span> Menu
     </button>
     <p class="pill pill-time"><span class="pill-time-label">Local time</span> <span id="local-time">Bengaluru, India</span></p>
@@ -72,8 +76,8 @@
     </div>
     <nav class="menu-links" aria-label="Main navigation">
       <a href="#home"><span class="menu-num">01</span>Home</a>
-      <a href="#projects"><span class="menu-num">02</span>Work</a>
-      <a href="#about"><span class="menu-num">03</span>About</a>
+      <a href="#about"><span class="menu-num">02</span>About</a>
+      <a href="#projects"><span class="menu-num">03</span>Work</a>
       <a href="#story"><span class="menu-num">04</span>Story</a>
       <a href="#contact"><span class="menu-num">05</span>Contact</a>
     </nav>
@@ -91,7 +95,7 @@
         <img src="assets/sumit.webp" width="758" height="669" alt="" class="ability-photo">
         <div>
           <p class="mono-label">Ability card</p>
-          <h2 id="ability-title">Sumit Gole</h2>
+          <p class="ability-title" id="ability-title">Sumit Gole</p>
           <p class="ability-role">Applied AI &amp; Python Developer</p>
         </div>
         <button class="pill pill-close" type="button" data-close-ability>Close</button>
@@ -105,17 +109,17 @@
       </div>
       <div class="ability-groups">
         <div>
-          <h3>AI &amp; retrieval</h3>
+          <p class="ability-group-title">AI &amp; retrieval</p>
           <p>Python · LangChain · LangGraph · Hugging Face · RAG · LLM evaluation</p>
           <a href="https://github.com/sumitgole011/Mental-Health-RAG-Bot/blob/main/docs/retrieval-evaluation.md">See the retrieval pilot</a>
         </div>
         <div>
-          <h3>Backend &amp; interfaces</h3>
+          <p class="ability-group-title">Backend &amp; interfaces</p>
           <p>Flask · REST APIs · PostgreSQL · SQLite · React · TypeScript · JavaScript · HTML5 · CSS · Streamlit · Cloudflare</p>
           <a href="https://github.com/sumitgole011/aura-salon-booking/blob/main/docs/architecture.md#booking-flow">See the booking architecture</a>
         </div>
         <div>
-          <h3>Data &amp; analytics</h3>
+          <p class="ability-group-title">Data &amp; analytics</p>
           <p>Power BI · DAX · Pandas · NumPy · Git</p>
           <a href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio/blob/main/validate_all.py">See the dataset checks</a>
         </div>
@@ -127,11 +131,11 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-inner">
-        <button class="hero-badge" id="ability-open" type="button" aria-haspopup="dialog" aria-controls="ability-overlay">
-          <span class="status-dot" aria-hidden="true"></span> Applied AI &amp; Python Developer — tap for ability card
+        <button class="hero-badge" id="ability-open" type="button" aria-haspopup="dialog" aria-controls="ability-overlay" aria-expanded="false">
+          <span class="status-dot" aria-hidden="true"></span> Applied AI &amp; Python Developer<span class="badge-extra"> — tap for ability card</span>
         </button>
         <figure class="hero-portrait-wrap">
-          <img class="hero-portrait" src="assets/sumit.webp" width="758" height="669" fetchpriority="high"
+          <img class="hero-portrait" src="assets/sumit.webp" width="758" height="669" fetchpriority="high" decoding="async"
                alt="Portrait of Sumit Gole smiling outdoors">
         </figure>
         <h1 class="hero-title" id="hero-title">
@@ -374,7 +378,7 @@
             <span class="line-grey">them.</span>
           </h2>
           <div class="story-year" aria-hidden="true">
-            <span class="digit"><span class="digit-strip">0123456789</span></span><span class="digit"><span class="digit-strip">0123456789</span></span><span class="digit"><span class="digit-strip">0123456789</span></span><span class="digit"><span class="digit-strip">0123456789</span></span>
+            <span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span>
           </div>
           <p class="mono-label story-counter"><span id="story-index">01</span> / 04</p>
           <div class="story-progress" aria-hidden="true"><span id="story-bar"></span></div>

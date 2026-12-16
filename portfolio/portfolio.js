@@ -51,8 +51,8 @@ fillSquares($("#footer-squares"), 48, true);
     setTimeout(() => el.remove(), 600);
   }
   el.addEventListener("click", finish);
-  if (reducedMotion.matches) { finish(); return; }
-  const t0 = performance.now(), dur = 950;
+  if (reducedMotion.matches || window.location.hash) { finish(); return; }
+  const t0 = performance.now(), dur = 650;
   (function tick(now) {
     if (done) return;
     const p = Math.min((now - t0) / dur, 1);
@@ -83,7 +83,8 @@ fillSquares($("#footer-squares"), 48, true);
     setTimeout(() => toggle.classList.remove("pulled"), 380);
     reflect();
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+  const osTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  if (osTheme.addEventListener) osTheme.addEventListener("change", (event) => {
     let saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) { /* ignore */ }
     if (!saved) {
@@ -99,9 +100,10 @@ fillSquares($("#footer-squares"), 48, true);
   const targets = [$("#local-time"), $("#menu-time"), $("#footer-time")].filter(Boolean);
   if (!targets.length) return;
   const fmt = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
   });
   function tick() {
+    if (document.hidden) return;
     const text = fmt.format(new Date()) + " IST";
     targets.forEach((el) => { el.textContent = text; });
   }
@@ -116,27 +118,31 @@ function overlay(openBtn, panel, closeSelector) {
   function open() {
     lastFocus = document.activeElement;
     panel.hidden = false;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
     const first = $(closeSelector, panel) || $("a, button", panel);
     if (first) first.focus();
   }
-  function close() {
+  function close(restoreFocus) {
+    if (panel.hidden) return;
     panel.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
   }
   if (openBtn) openBtn.addEventListener("click", open);
   $$(closeSelector, panel).forEach((b) => b.addEventListener("click", close));
-  $$("a[href^='#']", panel).forEach((a) => a.addEventListener("click", close));
+  $$("a[href^='#']", panel).forEach((a) => a.addEventListener("click", () => close(false)));
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) close();
     if (e.key === "Tab" && !panel.hidden) {
       const focusables = $$("a[href], button:not([hidden])", panel)
-        .filter((el) => el.offsetParent !== null);
+        .filter((el) => el.getClientRects().length > 0);
       if (!focusables.length) return;
       const first = focusables[0], last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
@@ -151,6 +157,7 @@ overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");
   const roles = ["RAG developer", "Python backend developer", "LangGraph builder", "Data storyteller"];
   let i = 0;
   setInterval(() => {
+    if (document.hidden) return;
     el.classList.add("out");
     setTimeout(() => {
       i = (i + 1) % roles.length;
@@ -178,11 +185,12 @@ overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");
 (function countUp() {
   const values = $$("[data-count]");
   if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  values.forEach((el) => { el.textContent = "0"; });
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       io.unobserve(entry.target);
-      const target = Number(entry.target.dataset.count);
+      const target = Number(entry.target.dataset.count) || 0;
       const t0 = performance.now(), dur = 1100;
       (function tick(now) {
         const p = Math.min((now - t0) / dur, 1);
@@ -218,7 +226,7 @@ overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");
 /* ---------- chatbot walkthrough scenarios ---------- */
 (function trace() {
   const buttons = $$("[data-scenario]");
-  if (!buttons.length) return;
+  if (!buttons.length || !$("#trace-question")) return;
   const question = $("#trace-question"), title = $("#trace-result-title");
   const text = $("#trace-result-text"), source = $("#trace-result-source");
   const SCENARIOS = {
@@ -291,7 +299,12 @@ overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");
     btn.classList.toggle("show", window.scrollY > window.innerHeight * 0.85);
     if (ring) ring.style.strokeDashoffset = String(CIRC * (1 - p));
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { onScroll(); ticking = false; });
+  }, { passive: true });
   onScroll();
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
@@ -302,15 +315,31 @@ overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");
 (function misc() {
   const copyButton = $("#copy-email");
   const feedback = $("#email-feedback");
-  if (copyButton && navigator.clipboard) {
+  if (copyButton) {
     copyButton.hidden = false;
     copyButton.addEventListener("click", async () => {
+      const email = "sumitgole011@gmail.com";
+      let copied = false;
       try {
-        await navigator.clipboard.writeText("sumitgole011@gmail.com");
-        if (feedback) feedback.textContent = "Email copied: sumitgole011@gmail.com";
-      } catch (e) {
-        if (feedback) feedback.textContent = "Copy failed — email is sumitgole011@gmail.com";
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (e) { /* fall through to legacy path */ }
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+        ta.remove();
       }
+      if (feedback) feedback.textContent = copied
+        ? "Email copied: " + email
+        : "Copy failed — email is " + email;
     });
   }
   const year = $("#year");
