@@ -135,7 +135,7 @@ p { margin: 0; }
 
 /* back to top */
 .to-top {
-  position: fixed; right: var(--pad); bottom: 26px; z-index: 118;
+  position: fixed; right: var(--pad); bottom: 92px; z-index: 118;
   width: 52px; height: 52px; border-radius: 50%;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px);
@@ -204,7 +204,7 @@ p { margin: 0; }
 @media (max-width: 560px) { .ability-stats { grid-template-columns: repeat(2, 1fr); } }
 
 /* hero */
-.hero { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(96px, 14vh, 150px) var(--pad) 0; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(84px, 10vh, 112px) var(--pad) 0; }
 .hero-inner { flex: 1; width: min(880px, 100%); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-badge {
   position: relative; z-index: 2; display: inline-flex; align-items: center;
@@ -214,7 +214,7 @@ p { margin: 0; }
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .hero-badge:hover { border-color: var(--accent); transform: translateY(-1px); }
-.hero-portrait-wrap { margin: 0; width: min(420px, 78vw); }
+.hero-portrait-wrap { margin: 0; width: min(336px, 72vw); }
 .hero-portrait { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 18%; filter: grayscale(1) contrast(1.05); border-radius: 22px 22px 0 0; }
 .hero-title {
   font-size: clamp(48px, 9.5vw, 104px); margin-top: clamp(30px, 6vh, 56px);
@@ -363,7 +363,7 @@ p { margin: 0; }
 .story-sticky { position: sticky; top: 110px; align-self: start; }
 .story-year {
   display: flex; margin-top: clamp(36px, 7vh, 64px);
-  font-size: clamp(84px, 13vw, 176px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink);
+  font-size: clamp(72px, 8.5vw, 138px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink);
 }
 .digit { display: block; height: 1em; overflow: hidden; }
 .digit-strip { display: flex; flex-direction: column; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); }
