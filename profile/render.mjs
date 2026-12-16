@@ -185,12 +185,9 @@ async function headerCard(themeName) {
     const n = grid.length;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const level = grid[y][x]; // 0 = lightest in photo, 6 = darkest; palettes flip per theme
-      // Elliptical mask: wall/shirt corners become empty squares so the face pops.
-      const dx = (x - (n - 1) / 2) / (n * 0.44), dy = (y - n * 0.475) / (n * 0.5);
-      const masked = dx * dx + dy * dy > 1;
       const band = Math.floor((x + y) / 11);
-      const key = `${masked ? 'bg' : level}-${band}`;
-      if (!groups.has(key)) groups.set(key, { fill: masked ? theme.squares[0] : theme.face[level], band, d: '' });
+      const key = `${level}-${band}`;
+      if (!groups.has(key)) groups.set(key, { fill: theme.face[level], band, d: '' });
       const px = (x0 + x * (cell + gap)).toFixed(1), py = (y0 + y * (cell + gap)).toFixed(1);
       const r = 1.6, s2 = (cell - 2 * r).toFixed(1);
       groups.get(key).d += `M${(+px + r).toFixed(1)} ${py}h${s2}a${r} ${r} 0 0 1 ${r} ${r}v${s2}a${r} ${r} 0 0 1 -${r} ${r}h-${s2}a${r} ${r} 0 0 1 -${r} -${r}v-${s2}a${r} ${r} 0 0 1 ${r} -${r}Z`;
