@@ -1,1 +1,108 @@
-{"about":[{"date":"today","message":"Building source-grounded RAG apps and Python backends"},{"date":"this week","message":"Learning LangGraph agents and LLM evaluation"},{"date":"last month","message":"Shipped AURA salon booking and Mental Health Buddy"},{"date":"2024","message":"Started coding in public on GitHub"}],"fullName":"Sumit Gole","links":[{"label":"Instagram","url":"https://www.instagram.com/sumit._.g"},{"label":"GitHub","url":"https://github.com/sumitgole011"},{"label":"LinkedIn","url":"https://www.linkedin.com/in/sumit-gole011/"},{"label":"Email","url":"mailto:sumitgole011@gmail.com"}],"location":"Bengaluru, India","name":"SUMIT","projects":[{"description":"RAG chatbot that quotes its documents — and admits when they don't cover a question.","language":"Python","name":"Mental-Health-RAG-Bot","tags":["rag","flask","groq"],"url":"https://github.com/sumitgole011/Mental-Health-RAG-Bot"},{"description":"Live salon booking and billing app with real-time slots and an admin dashboard.","language":"TypeScript","name":"aura-salon-booking","tags":["react","cloudflare","booking"],"url":"https://github.com/sumitgole011/aura-salon-booking"},{"description":"LangGraph travel agent blending local retrieval, web search and weather into trip plans.","language":"Python","name":"Multi-modal-travel-agent","tags":["langgraph","ai-agents","chromadb"],"url":"https://github.com/sumitgole011/Multi-modal-travel-agent"},{"description":"Flask task manager with role-based access, assignments, deadlines and REST APIs.","language":"Python","name":"Team-task-Manager","tags":["flask","postgresql","rest-api"],"url":"https://github.com/sumitgole011/Team-task-Manager"}],"role":"Applied AI & Python Developer","stack":["Python","Flask","LangChain","React","TypeScript","JavaScript","PostgreSQL","SQLite","Streamlit","Cloudflare","Hugging Face","Pandas","NumPy","HTML5","CSS","Git"],"tagline":"I build AI tools that show their sources","username":"sumitgole011"}
+{
+  "about": [
+    {
+      "date": "today",
+      "message": "Building source-grounded RAG apps and Python backends"
+    },
+    {
+      "date": "this week",
+      "message": "Learning LangGraph agents and LLM evaluation"
+    },
+    {
+      "date": "last month",
+      "message": "Shipped AURA salon booking and Mental Health Buddy"
+    },
+    {
+      "date": "2024",
+      "message": "Started coding in public on GitHub"
+    }
+  ],
+  "fullName": "Sumit Gole",
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/sumit._.g"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/sumitgole011"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sumit-gole011/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:sumitgole011@gmail.com"
+    }
+  ],
+  "location": "Bengaluru, India",
+  "name": "SUMIT",
+  "projects": [
+    {
+      "description": "RAG chatbot that quotes its documents — and admits when they don't cover a question.",
+      "language": "Python",
+      "name": "Mental-Health-RAG-Bot",
+      "tags": [
+        "rag",
+        "flask",
+        "groq"
+      ],
+      "url": "https://github.com/sumitgole011/Mental-Health-RAG-Bot"
+    },
+    {
+      "description": "Live salon booking and billing app with real-time slots and an admin dashboard.",
+      "language": "TypeScript",
+      "name": "aura-salon-booking",
+      "tags": [
+        "react",
+        "cloudflare",
+        "booking"
+      ],
+      "url": "https://github.com/sumitgole011/aura-salon-booking"
+    },
+    {
+      "description": "LangGraph travel agent blending local retrieval, web search and weather into trip plans.",
+      "language": "Python",
+      "name": "Multi-modal-travel-agent",
+      "tags": [
+        "langgraph",
+        "ai-agents",
+        "chromadb"
+      ],
+      "url": "https://github.com/sumitgole011/Multi-modal-travel-agent"
+    },
+    {
+      "description": "Flask task manager with role-based access, assignments, deadlines and REST APIs.",
+      "language": "Python",
+      "name": "Team-task-Manager",
+      "tags": [
+        "flask",
+        "postgresql",
+        "rest-api"
+      ],
+      "url": "https://github.com/sumitgole011/Team-task-Manager"
+    }
+  ],
+  "role": "Applied AI & Python Developer",
+  "stack": [
+    "Python",
+    "Flask",
+    "LangChain",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "PostgreSQL",
+    "SQLite",
+    "Streamlit",
+    "Cloudflare",
+    "Hugging Face",
+    "Pandas",
+    "NumPy",
+    "HTML5",
+    "CSS",
+    "Git"
+  ],
+  "tagline": "I build AI tools that show their sources",
+  "username": "sumitgole011"
+}

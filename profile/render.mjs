@@ -18,12 +18,12 @@ const THEMES = {
   light: {
     bg: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A',
     squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
-    face: ['#F7E8E2', '#F3D2C9', '#F0B3A8', '#EE8B7E', '#E85A50', '#D81E26', '#8F0A10'],
+    face: ['#F9E9E2', '#F4C7BB', '#EE9A8B', '#E85A50', '#D81E26', '#A80E14', '#6E060B'],
   },
   dark: {
     bg: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B',
     squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#2A1214', '#4A0E13', '#6E1016', '#96141B', '#C0161E', '#E8383E', '#FF7A7E'],
+    face: ['#1E0D0F', '#3D0B10', '#5F0F16', '#8A1219', '#C0161E', '#EE3A40', '#FF8A8E'],
   },
 };
 
@@ -87,13 +87,15 @@ async function card(width, height, theme, body, plainText) {
     ${await fontCss(plainText)}
     text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;fill:${theme.text}}
     .sub{fill:${theme.sub}} .accent{fill:${theme.squares[3]}}
-    .pop{transform-box:fill-box;transform-origin:center;animation:pop ${CYCLE}s ease-in-out infinite}
-    .fade{animation:fade ${CYCLE}s ease-in-out infinite}
-    .draw{stroke-dasharray:1200;animation:draw ${CYCLE}s ease-in-out infinite}
+    .pop{transform-box:fill-box;transform-origin:center;animation:pop ${CYCLE}s ease-in-out infinite;animation-fill-mode:backwards}
+    .fade{animation:fade ${CYCLE}s ease-in-out infinite;animation-fill-mode:backwards}
+    .draw{stroke-dasharray:1200;animation:draw ${CYCLE}s ease-in-out infinite;animation-fill-mode:backwards}
+    .sweep{animation:sweep ${CYCLE}s ease-in-out infinite;animation-fill-mode:backwards}
     @keyframes pop{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1.15)}9%{transform:scale(1)}88%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.2)}}
     @keyframes fade{0%{opacity:0}8%{opacity:1}88%{opacity:1}94%,100%{opacity:0}}
     @keyframes draw{0%{stroke-dashoffset:1200}30%{stroke-dashoffset:0}88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1200}}
-    @media (prefers-reduced-motion:reduce){.pop,.fade,.draw{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}`;
+    @keyframes sweep{0%,16%{transform:translateX(0);opacity:0}22%{opacity:1}40%,100%{transform:translateX(820px);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.pop,.fade,.draw{animation:none;opacity:1;transform:none;stroke-dashoffset:0}.sweep{animation:none;opacity:0}}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
 <style>${css}</style>
 <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="${theme.bg}" stroke="${theme.border}" stroke-width="2"/>
@@ -146,7 +148,7 @@ async function faceGrid() {
     return existsSync(saved) ? JSON.parse(await readFile(saved, 'utf8')) : null;
   }
   const { data: px, info } = await sharp(avatar)
-    .resize(40, 40, { fit: 'cover' }).greyscale().raw()
+    .resize(40, 40, { fit: 'cover' }).greyscale().median(3).normalize().raw()
     .toBuffer({ resolveWithObject: true });
   const grid = [];
   for (let y = 0; y < 40; y++) {
@@ -178,7 +180,8 @@ async function headerCard(themeName) {
       const key = `${level}-${band}`;
       if (!groups.has(key)) groups.set(key, { fill: theme.face[level], band, d: '' });
       const px = (x0 + x * (cell + gap)).toFixed(1), py = (y0 + y * (cell + gap)).toFixed(1);
-      groups.get(key).d += `M${px} ${py}h${cell}v${cell}h-${cell}Z`;
+      const r = 2, s2 = (cell - 2 * r).toFixed(1);
+      groups.get(key).d += `M${(+px + r).toFixed(1)} ${py}h${s2}a${r} ${r} 0 0 1 ${r} ${r}v${s2}a${r} ${r} 0 0 1 -${r} ${r}h-${s2}a${r} ${r} 0 0 1 -${r} -${r}v-${s2}a${r} ${r} 0 0 1 ${r} -${r}Z`;
       i++;
     }
     for (const g of groups.values()) {
@@ -202,6 +205,8 @@ async function headerCard(themeName) {
     const fill = isLit ? theme.squares[3] : theme.squares[Math.floor(rand() * 2)];
     body += sq(nx + x * (nCell + nGap), ny + y * (nCell + nGap), nCell, fill, x * 2 + (isLit ? 30 : 0), 3);
   }
+  const nameW = cols * (nCell + nGap), nameH = rows * (nCell + nGap);
+  body += `<defs><linearGradient id="sweepGrad" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><clipPath id="nameClip"><rect x="${nx}" y="${ny}" width="${nameW}" height="${nameH}" rx="12"/></clipPath></defs><g clip-path="url(#nameClip)"><rect class="sweep" x="${nx - 190}" y="${ny - 10}" width="170" height="${nameH + 20}" fill="url(#sweepGrad)"/></g>`;
   const textY = ny + rows * (nCell + nGap) + 58;
   body += `
 <text class="fade" ${delay(50)} x="${nx}" y="${textY}" font-size="34" font-weight="700">${esc(config.fullName)}</text>
@@ -254,14 +259,14 @@ async function stackCard(themeName) {
   const theme = THEMES[themeName];
   const tools = config.stack.slice(0, 16);
   let body = `<text class="fade" x="56" y="64" font-size="26" font-weight="700">$ ls ~/stack</text>`;
-  const tileW = 138, tileH = 104, gapX = 12, gapY = 14, x0 = 56, y0 = 96;
+  const tileW = 135.5, tileH = 135.5, gapX = 12, gapY = 14, x0 = 56, y0 = 96;
   tools.forEach((tool, idx) => {
     const x = x0 + (idx % 8) * (tileW + gapX);
     const y = y0 + Math.floor(idx / 8) * (tileH + gapY);
     body += `<g class="pop" ${delay(idx * 6)}>
 <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>
-${iconSvg(tool, x + tileW / 2 - 21, y + 16, 42, theme)}
-<text x="${x + tileW / 2}" y="${y + tileH - 16}" font-size="17" text-anchor="middle">${esc(tool)}</text></g>`;
+${iconSvg(tool, x + tileW / 2 - 24, y + 24, 48, theme)}
+<text x="${x + tileW / 2}" y="${y + tileH - 20}" font-size="17" text-anchor="middle">${esc(tool)}</text></g>`;
   });
   const rows = Math.ceil(tools.length / 8);
   return card(1280, y0 + rows * (tileH + gapY) + 34, theme, body, `$ ls ~/stack ${tools.join(' ')}`);
@@ -274,19 +279,20 @@ async function statsCard(themeName) {
     ['Issues', data.stats.issues], ['Stars', data.stats.stars], ['Repos', data.stats.repos],
   ];
   let body = `<text class="fade" x="44" y="60" font-size="25" font-weight="700">Stats</text>${sampleLabel(theme, 586, 60)}`;
-  const base = 300, maxH = 168;
+  const base = 348, maxH = 168;
   const maxLog = Math.log10(Math.max(...items.map(([, v]) => v), 10) + 1);
   items.forEach(([label, value], idx) => {
     const x = 64 + idx * 112;
     const blocks = Math.max(1, Math.round(Math.log10(value + 1) / maxLog * 8));
     for (let b = 0; b < blocks; b++) {
-      body += `<rect class="pop" ${delay(idx * 8 + b * 3)} x="${x}" y="${base - (b + 1) * 22 + 2}" width="54" height="18" rx="4" fill="${theme.squares[Math.min(4, 1 + Math.floor(b / 2))]}"/>`;
+      body += `<rect class="pop" ${delay(idx * 8 + b * 3)} x="${x}" y="${base - (b + 1) * 26 + 2}" width="54" height="22" rx="4" fill="${theme.squares[Math.min(4, 1 + Math.floor(b / 2))]}"/>`;
     }
-    body += `<text class="fade" ${delay(idx * 8 + 20)} x="${x + 27}" y="${base - blocks * 22 - 14}" font-size="25" font-weight="700" text-anchor="middle">${value}</text>`;
+    body += `<text class="fade" ${delay(idx * 8 + 20)} x="${x + 27}" y="${base - blocks * 26 - 14}" font-size="25" font-weight="700" text-anchor="middle">${value}</text>`;
     body += `<text class="sub fade" ${delay(idx * 8 + 24)} x="${x + 27}" y="${base + 34}" font-size="16" text-anchor="middle">${esc(label)}</text>`;
   });
   body += `<line x1="44" y1="${base + 8}" x2="586" y2="${base + 8}" stroke="${theme.border}" stroke-width="2"/>`;
-  return card(630, 372, theme, body, `Stats Sample data ${items.map(([l, v]) => `${l} ${v}`).join(' ')}`);
+  body += `<text class="sub fade" ${delay(70)} x="44" y="404" font-size="15">Commits: last year · PRs &amp; issues: all time</text>`;
+  return card(630, 420, theme, body, `Stats Sample data Commits last year PRs and issues all time ${items.map(([l, v]) => `${l} ${v}`).join(' ')}`);
 }
 
 async function languagesCard(themeName) {
@@ -316,11 +322,10 @@ async function streakCard(themeName) {
   const theme = THEMES[themeName];
   const days = data.contributions.days.slice(-371);
   let body = `<text class="fade" x="56" y="64" font-size="26" font-weight="700">Contributions</text>${sampleLabel(theme, 1224, 64)}`;
-  const cell = 15, gap = 4, x0 = 56, y0 = 96;
+  const cell = 16, gap = 4, x0 = 56, y0 = 96;
   // Align so each column is a week (Sunday first), like GitHub.
   const first = new Date(days[0].date + 'T00:00:00Z');
   const offset = first.getUTCDay();
-  const maxCount = Math.max(...days.map((d) => d.count), 1);
   // Longest streak window, to light up last.
   let bestStart = 0, bestLen = 0, run = 0, runStart = 0;
   days.forEach((d, idx) => {
@@ -331,17 +336,29 @@ async function streakCard(themeName) {
     const pos = idx + offset;
     const x = x0 + Math.floor(pos / 7) * (cell + gap);
     const y = y0 + (pos % 7) * (cell + gap);
-    const level = d.count === 0 ? 0 : Math.min(4, 1 + Math.floor(d.count / maxCount * 3.99));
+    const level = d.count === 0 ? 0 : d.count <= 2 ? 1 : d.count <= 5 ? 2 : d.count <= 9 ? 3 : 4;
     const inStreak = idx >= bestStart && idx < bestStart + bestLen;
     body += sq(x, y, cell, theme.squares[level], inStreak ? 90 + (idx - bestStart) * 2 : idx / 6, 3);
   });
-  const statsY = y0 + 7 * (cell + gap) + 52;
+  const statsY = y0 + 7 * (cell + gap) + 56;
   const c = data.contributions;
-  body += `<text xml:space="preserve" class="fade" ${delay(80)} x="56" y="${statsY}" font-size="23"><tspan font-weight="700">${c.total}</tspan><tspan class="sub"> contributions in the last year</tspan></text>`;
-  body += `<text xml:space="preserve" class="fade" ${delay(86)} x="560" y="${statsY}" font-size="23"><tspan font-weight="700">${c.currentStreak} day</tspan><tspan class="sub"> current streak</tspan></text>`;
-  body += `<text xml:space="preserve" class="fade" ${delay(92)} x="900" y="${statsY}" font-size="23"><tspan font-weight="700">${c.longestStreak} day</tspan><tspan class="sub"> longest streak</tspan></text>`;
-  return card(1280, statsY + 44, theme, body,
-    `Contributions Sample data ${c.total} contributions in the last year ${c.currentStreak} day current streak ${c.longestStreak} day longest streak`);
+  const fmt = (iso) => { const [yy, mm, dd] = iso.split('-').map(Number);
+    return `${dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mm - 1]} ${yy}`; };
+  const range = `${fmt(days[0].date)} – ${fmt(days.at(-1).date)}`;
+  let curEnd = days.length - 1;
+  if (days[curEnd].count === 0) curEnd--; // today may simply have none yet
+  const curRange = c.currentStreak > 0 && curEnd >= 0
+    ? `${fmt(days[Math.max(0, curEnd - c.currentStreak + 1)].date)} – ${fmt(days[curEnd].date)}` : '—';
+  const longRange = bestLen > 0
+    ? `${fmt(days[bestStart].date)} – ${fmt(days[bestStart + bestLen - 1].date)}` : '—';
+  body += `<text xml:space="preserve" class="fade" ${delay(80)} x="56" y="${statsY}" font-size="23"><tspan font-weight="700">${c.total}</tspan><tspan class="sub"> contributions</tspan></text>`;
+  body += `<text class="sub fade" ${delay(83)} x="56" y="${statsY + 30}" font-size="16">${range}</text>`;
+  body += `<text xml:space="preserve" class="fade" ${delay(86)} x="470" y="${statsY}" font-size="23"><tspan font-weight="700">${c.currentStreak} day</tspan><tspan class="sub"> current streak</tspan></text>`;
+  body += `<text class="sub fade" ${delay(89)} x="470" y="${statsY + 30}" font-size="16">${curRange}</text>`;
+  body += `<text xml:space="preserve" class="fade" ${delay(92)} x="860" y="${statsY}" font-size="23"><tspan font-weight="700">${c.longestStreak} day</tspan><tspan class="sub"> longest streak</tspan></text>`;
+  body += `<text class="sub fade" ${delay(95)} x="860" y="${statsY + 30}" font-size="16">${longRange}</text>`;
+  return card(1280, statsY + 76, theme, body,
+    `Contributions Sample data ${c.total} contributions ${range} ${c.currentStreak} day current streak ${curRange} ${c.longestStreak} day longest streak ${longRange}`);
 }
 
 const LANG_COLORS = { Python: '#3572A5', TypeScript: '#3178c6', JavaScript: '#f1e05a', HTML: '#e34c26', CSS: '#663399' };
@@ -370,7 +387,7 @@ async function projectCard(themeName, project, idx) {
   lines.slice(0, 3).forEach((l, li) => {
     body += `<text class="sub fade" ${delay(16 + li * 4)} x="44" y="${152 + li * 32}" font-size="20">${esc(l)}</text>`;
   });
-  const metaY = 152 + Math.min(lines.length, 3) * 32 + 26;
+  const metaY = 152 + 3 * 32 + 26; // fixed, so paired cards align
   body += `<circle class="pop" ${delay(34)} cx="54" cy="${metaY - 7}" r="9" fill="${LANG_COLORS[project.language] || theme.squares[3]}"/>`;
   body += `<text class="fade" ${delay(38)} x="74" y="${metaY}" font-size="19">${esc(project.language)}</text>`;
   let tagX = 210;
@@ -379,15 +396,18 @@ async function projectCard(themeName, project, idx) {
     body += `<g class="pop" ${delay(42)}><rect x="${tagX}" y="${metaY - 24}" width="${w}" height="34" rx="17" fill="${theme.squares[0]}" stroke="${theme.border}"/><text x="${tagX + w / 2}" y="${metaY}" font-size="16" text-anchor="middle">${esc(tag)}</text></g>`;
     tagX += w + 12;
   }
-  return card(630, metaY + 44, theme, body, `${project.name} ${project.description} ${project.language} ${project.tags.join(' ')}`);
+  return card(630, 318, theme, body, `${project.name} ${project.description} ${project.language} ${project.tags.join(' ')}`);
 }
 
 async function linkCard(themeName, link, idx) {
   const theme = THEMES[themeName];
+  const handle = link.url.replace(/\/$/, '').split('/').at(-1);
+  const sub = link.label === 'Email' ? link.url.replace('mailto:', '')
+    : link.label === 'LinkedIn' ? `in/${handle}` : `@${handle}`;
   const body = `<g class="pop" ${delay(idx * 6)}>
 ${iconSvg(link.label, 34, 28, 44, theme)}
-<text x="96" y="58" font-size="24" font-weight="700">${esc(link.label)}</text>
-<text class="sub" x="96" y="86" font-size="16">${esc(link.url.replace('https://www.', '').replace('https://', '').replace('mailto:', ''))}</text></g>`;
+<text x="96" y="58" font-size="25" font-weight="700">${esc(link.label)}</text>
+<text class="sub" x="96" y="88" font-size="19">${esc(sub)}</text></g>`;
   return card(420, 112, theme, body, `${link.label} ${link.url}`);
 }
 

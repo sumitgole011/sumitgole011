@@ -18,6 +18,7 @@ const query = `
 query ($login: String!) {
   user(login: $login) {
     followers { totalCount }
+    allRepositories: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       totalCount
       nodes {
@@ -78,17 +79,27 @@ const days = calendar.weeks.flatMap((w) => w.contributionDays);
 // Streaks from the contribution calendar.
 let longest = 0;
 let run = 0;
+let runStart = null;
+let longestStart = null;
 let longestEnd = null;
 for (const day of days) {
-  run = day.contributionCount > 0 ? run + 1 : 0;
+  if (day.contributionCount > 0) { if (!run) runStart = day.date; run++; }
+  else run = 0;
   if (run > longest) {
     longest = run;
+    longestStart = runStart;
     longestEnd = day.date;
   }
 }
 let current = 0;
+let currentEnd = null;
+let currentStart = null;
 for (let i = days.length - 1; i >= 0; i--) {
-  if (days[i].contributionCount > 0) current++;
+  if (days[i].contributionCount > 0) {
+    current++;
+    currentEnd ??= days[i].date;
+    currentStart = days[i].date;
+  }
   else if (i === days.length - 1) continue; // today may simply have none yet
   else break;
 }
@@ -101,7 +112,7 @@ const data = {
     pullRequests: user.pullRequests.totalCount,
     issues: user.issues.totalCount,
     stars: repos.reduce((sum, r) => sum + r.stargazerCount, 0),
-    repos: user.repositories.totalCount,
+    repos: user.allRepositories.totalCount, // incl. forks, matches profile sidebar
     followers: user.followers.totalCount,
   },
   languages: Object.values(languages).sort((a, b) => b.size - a.size),
@@ -109,7 +120,10 @@ const data = {
     total: calendar.totalContributions,
     currentStreak: current,
     longestStreak: longest,
+    longestStreakStart: longestStart,
     longestStreakEnd: longestEnd,
+    currentStreakStart: currentStart,
+    currentStreakEnd: currentEnd,
     days: days.map((d) => ({ date: d.date, count: d.contributionCount })),
   },
 };
