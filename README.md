@@ -5,7 +5,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About Sumit Gole" src="profile/cards/about-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Sumit Gole's stack: Python, Flask, LangChain, React, TypeScript, JavaScript, PostgreSQL, SQLite, Streamlit, Cloudflare, Hugging Face, Pandas, NumPy, HTML5, CSS, Git" src="profile/cards/stack-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Sumit Gole's stack: Python, LangGraph, LangChain, Hugging Face, ChromaDB, Flask, Streamlit, Scikit-Learn, Pandas, NumPy, MySQL, JavaScript, HTML5, CSS, Power BI, Azure" src="profile/cards/stack-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats" src="profile/cards/stats-light.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top languages" src="profile/cards/languages-light.svg" width="49%"></picture>
