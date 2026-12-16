@@ -143,7 +143,9 @@ const PIXEL = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
-// Face: photo -> 40x40 brightness grid (0 = background .. 6 = darkest feature)
+// Face: photo -> 56x56 brightness grid (0 = lightest .. 6 = darkest feature).
+// Finer than the original 40x40 so facial features actually read at card size.
+const FACE_N = 56;
 async function faceGrid() {
   const avatar = path.join(root, 'avatar.jpg');
   if (!existsSync(avatar)) {
@@ -154,12 +156,12 @@ async function faceGrid() {
   const side = Math.floor(Math.min(meta.width, meta.height) * 0.87);
   const { data: px, info } = await sharp(avatar)
     .extract({ left: Math.floor((meta.width - side) / 2), top: 0, width: side, height: side })
-    .resize(40, 40, { fit: 'cover' }).greyscale().median(3).normalize().linear(1.3, -40).raw()
+    .resize(FACE_N, FACE_N, { fit: 'cover' }).greyscale().clahe({ width: 8, height: 8 }).linear(1.25, -30).raw()
     .toBuffer({ resolveWithObject: true });
   const grid = [];
-  for (let y = 0; y < 40; y++) {
+  for (let y = 0; y < FACE_N; y++) {
     const row = [];
-    for (let x = 0; x < 40; x++) {
+    for (let x = 0; x < FACE_N; x++) {
       const v = px[y * info.width + x]; // 0 dark .. 255 light
       row.push(Math.max(0, Math.min(6, Math.floor((255 - v) / 255 * 7.4))));
     }
@@ -176,17 +178,21 @@ async function headerCard(themeName) {
   let body = '';
   let i = 0;
   // Face grid, left
-  const cell = 8.4, gap = 1.6, x0 = 56, y0 = 44;
+  const cell = 6.2, gap = 0.9, x0 = 48, y0 = 12;
   if (grid) {
     // Group squares by shade + animation band into single paths (keeps file small).
     const groups = new Map();
-    for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
+    const n = grid.length;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const level = grid[y][x]; // 0 = lightest in photo, 6 = darkest; palettes flip per theme
-      const band = Math.floor((x + y) / 8);
-      const key = `${level}-${band}`;
-      if (!groups.has(key)) groups.set(key, { fill: theme.face[level], band, d: '' });
+      // Elliptical mask: wall/shirt corners become empty squares so the face pops.
+      const dx = (x - (n - 1) / 2) / (n * 0.44), dy = (y - n * 0.475) / (n * 0.5);
+      const masked = dx * dx + dy * dy > 1;
+      const band = Math.floor((x + y) / 11);
+      const key = `${masked ? 'bg' : level}-${band}`;
+      if (!groups.has(key)) groups.set(key, { fill: masked ? theme.squares[0] : theme.face[level], band, d: '' });
       const px = (x0 + x * (cell + gap)).toFixed(1), py = (y0 + y * (cell + gap)).toFixed(1);
-      const r = 2, s2 = (cell - 2 * r).toFixed(1);
+      const r = 1.6, s2 = (cell - 2 * r).toFixed(1);
       groups.get(key).d += `M${(+px + r).toFixed(1)} ${py}h${s2}a${r} ${r} 0 0 1 ${r} ${r}v${s2}a${r} ${r} 0 0 1 -${r} ${r}h-${s2}a${r} ${r} 0 0 1 -${r} -${r}v-${s2}a${r} ${r} 0 0 1 ${r} -${r}Z`;
       i++;
     }
