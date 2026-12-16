@@ -120,6 +120,7 @@ function overlay(openBtn, panel, closeSelector) {
     panel.hidden = false;
     if (openBtn) openBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    $$("main, .chrome, .pull-cord, .to-top").forEach((el) => { el.inert = true; });
     const first = $(closeSelector, panel) || $("a, button", panel);
     if (first) first.focus();
   }
@@ -127,6 +128,7 @@ function overlay(openBtn, panel, closeSelector) {
     if (panel.hidden) return;
     panel.hidden = true;
     document.body.style.overflow = "";
+    $$("main, .chrome, .pull-cord, .to-top").forEach((el) => { el.inert = false; });
     if (openBtn) openBtn.setAttribute("aria-expanded", "false");
     if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -145,7 +147,7 @@ function overlay(openBtn, panel, closeSelector) {
       else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-  });
+  }, true);
 }
 overlay($("#menu-open"), $("#menu-overlay"), "[data-close-menu]");
 overlay($("#ability-open"), $("#ability-overlay"), "[data-close-ability]");

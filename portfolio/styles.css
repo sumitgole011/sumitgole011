@@ -185,7 +185,7 @@ section[id], main[id] { scroll-margin-top: 92px; }
 
 .ability-overlay { align-items: center; justify-content: flex-start; background: rgba(11, 11, 11, 0.92); }
 .ability-card {
-  width: min(680px, 100%); margin: auto 0; background: var(--card); color: var(--ink);
+  width: min(680px, 100%); margin: auto 0; max-height: calc(100dvh - 52px); overflow-y: auto; background: var(--card); color: var(--ink);
   border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 5vw, 44px);
 }
 .ability-head { display: flex; gap: 20px; align-items: flex-start; }
@@ -466,4 +466,10 @@ section[id], main[id] { scroll-margin-top: 92px; }
   .project-card { position: static; box-shadow: none; break-inside: avoid; }
   .js .reveal, .story-entry { opacity: 1 !important; transform: none !important; }
   body { overflow: visible; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding-top: 78px; }
+  .hero-portrait-wrap { width: min(252px, 66vw); }
+  .hero-title { margin-top: 24px; padding-top: 20px; }
 }
