@@ -285,7 +285,7 @@ async function statsCard(themeName) {
     ['Commits', data.stats.commits], ['Pull requests', data.stats.pullRequests],
     ['Issues', data.stats.issues], ['Stars', data.stats.stars], ['Repos', data.stats.repos],
   ];
-  let body = `<text class="fade" x="44" y="60" font-size="25" font-weight="700">Stats</text>${sampleLabel(theme, 586, 60)}`;
+  let body = `${headingMark(theme, 44, 40)}<text class="fade" x="78" y="60" font-size="25" font-weight="700">Stats</text>${sampleLabel(theme, 586, 60)}`;
   const base = 348, maxH = 168;
   const maxLog = Math.log10(Math.max(...items.map(([, v]) => v), 10) + 1);
   items.forEach(([label, value], idx) => {
@@ -309,7 +309,7 @@ async function languagesCard(themeName) {
   const shares = langs.map((l) => ({ ...l, pct: Math.round(l.size / total * 100) }));
   // Adjust rounding so the 100 squares add up.
   shares[0].pct += 100 - shares.reduce((s, l) => s + l.pct, 0);
-  let body = `<text class="fade" x="44" y="60" font-size="25" font-weight="700">Languages</text>${sampleLabel(theme, 586, 60)}`;
+  let body = `${headingMark(theme, 44, 40)}<text class="fade" x="78" y="60" font-size="25" font-weight="700">Languages</text>${sampleLabel(theme, 586, 60)}`;
   const cell = 25, gap = 5, x0 = 52, y0 = 88;
   let n = 0;
   for (const lang of shares) {
@@ -328,7 +328,7 @@ async function languagesCard(themeName) {
 async function streakCard(themeName) {
   const theme = THEMES[themeName];
   const days = data.contributions.days.slice(-371);
-  let body = `<text class="fade" x="56" y="64" font-size="26" font-weight="700">Contributions</text>${sampleLabel(theme, 1224, 64)}`;
+  let body = `${headingMark(theme, 56, 44)}<text class="fade" x="90" y="64" font-size="26" font-weight="700">Contributions</text>${sampleLabel(theme, 1224, 64)}`;
   const cell = 16, gap = 4, x0 = 56, y0 = 96;
   // Align so each column is a week (Sunday first), like GitHub.
   const first = new Date(days[0].date + 'T00:00:00Z');
