@@ -142,10 +142,13 @@ function overlay(openBtn, panel, closeSelector) {
       const focusables = $$("a[href], button:not([hidden])", panel)
         .filter((el) => el.getClientRects().length > 0);
       if (!focusables.length) return;
-      const first = focusables[0], last = focusables[focusables.length - 1];
-      if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      e.preventDefault();
+      const idx = focusables.indexOf(document.activeElement);
+      const next = e.shiftKey
+        ? focusables[idx <= 0 ? focusables.length - 1 : idx - 1]
+        : focusables[idx === -1 || idx === focusables.length - 1 ? 0 : idx + 1];
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: "nearest" });
     }
   }, true);
 }
