@@ -23,7 +23,7 @@ const THEMES = {
   dark: {
     bg: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B',
     squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#1E0D0F', '#3D0B10', '#5F0F16', '#8A1219', '#C0161E', '#EE3A40', '#FF8A8E'],
+    face: ['#FFE3DE', '#FFB3AB', '#F97A70', '#E8383E', '#B8121A', '#701016', '#3A0B10'],
   },
 };
 
@@ -108,6 +108,9 @@ const sq = (x, y, size, fill, i, rx = 2) =>
   `<rect class="pop" ${delay(i)} x="${x}" y="${y}" width="${size}" height="${size}" rx="${rx}" fill="${fill}"/>`;
 const sampleLabel = (theme, x, y) => data.sample
   ? `<text class="sub fade" x="${x}" y="${y}" font-size="15" text-anchor="end">Sample data</text>` : '';
+// Red square mark before card headings (instead of a $ prompt sign).
+const headingMark = (theme, x, y) =>
+  `<rect class="pop" x="${x}" y="${y}" width="20" height="20" rx="5" fill="${theme.squares[3]}"/>`;
 
 // 5x7 pixel font for the header name (A-Z, space)
 const PIXEL = {
@@ -147,8 +150,11 @@ async function faceGrid() {
     const saved = path.join(root, 'face.json');
     return existsSync(saved) ? JSON.parse(await readFile(saved, 'utf8')) : null;
   }
+  const meta = await sharp(avatar).metadata();
+  const side = Math.floor(Math.min(meta.width, meta.height) * 0.87);
   const { data: px, info } = await sharp(avatar)
-    .resize(40, 40, { fit: 'cover' }).greyscale().median(3).normalize().raw()
+    .extract({ left: Math.floor((meta.width - side) / 2), top: 0, width: side, height: side })
+    .resize(40, 40, { fit: 'cover' }).greyscale().median(3).normalize().linear(1.3, -40).raw()
     .toBuffer({ resolveWithObject: true });
   const grid = [];
   for (let y = 0; y < 40; y++) {
@@ -175,7 +181,7 @@ async function headerCard(themeName) {
     // Group squares by shade + animation band into single paths (keeps file small).
     const groups = new Map();
     for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
-      const level = themeName === 'dark' ? grid[y][x] : 6 - grid[y][x];
+      const level = grid[y][x]; // 0 = lightest in photo, 6 = darkest; palettes flip per theme
       const band = Math.floor((x + y) / 8);
       const key = `${level}-${band}`;
       if (!groups.has(key)) groups.set(key, { fill: theme.face[level], band, d: '' });
@@ -217,7 +223,7 @@ async function headerCard(themeName) {
 
 async function aboutCard(themeName) {
   const theme = THEMES[themeName];
-  let body = `<text class="fade" x="56" y="64" font-size="26" font-weight="700">$ git log --graph --oneline</text>`;
+  let body = `${headingMark(theme, 56, 44)}<text class="fade" x="90" y="64" font-size="26" font-weight="700">git log --graph --oneline</text>`;
   const commits = config.about;
   const top = 118, step = 62;
   body += `<line class="draw" x1="84" y1="${top - 8}" x2="84" y2="${top + step * (commits.length - 1) + 8}" stroke="${theme.squares[3]}" stroke-width="4" stroke-linecap="round"/>`;
@@ -228,7 +234,7 @@ async function aboutCard(themeName) {
     body += `<text class="sub fade" ${delay(idx * 14 + 7)} x="1224" y="${y + 2}" font-size="19" text-anchor="end">${esc(c.date)}</text>`;
   });
   return card(1280, top + step * commits.length + 36, theme, body,
-    `$ git log --graph --oneline (HEAD -> main) ${commits.map((c) => `${shortHash(c.message)} ${c.message} ${c.date}`).join(' ')}`);
+    `git log --graph --oneline (HEAD -> main) ${commits.map((c) => `${shortHash(c.message)} ${c.message} ${c.date}`).join(' ')}`);
 }
 
 const ICON_KEYS = {
@@ -259,7 +265,7 @@ function iconSvg(label, x, y, size, theme) {
 async function stackCard(themeName) {
   const theme = THEMES[themeName];
   const tools = config.stack.slice(0, 16);
-  let body = `<text class="fade" x="56" y="64" font-size="26" font-weight="700">$ ls ~/stack</text>`;
+  let body = `${headingMark(theme, 56, 44)}<text class="fade" x="90" y="64" font-size="26" font-weight="700">ls ~/stack</text>`;
   const tileW = 135.5, tileH = 135.5, gapX = 12, gapY = 14, x0 = 56, y0 = 96;
   tools.forEach((tool, idx) => {
     const x = x0 + (idx % 8) * (tileW + gapX);
@@ -270,7 +276,7 @@ ${iconSvg(tool, x + tileW / 2 - 24, y + 24, 48, theme)}
 <text x="${x + tileW / 2}" y="${y + tileH - 20}" font-size="17" text-anchor="middle">${esc(tool)}</text></g>`;
   });
   const rows = Math.ceil(tools.length / 8);
-  return card(1280, y0 + rows * (tileH + gapY) + 34, theme, body, `$ ls ~/stack ${tools.join(' ')}`);
+  return card(1280, y0 + rows * (tileH + gapY) + 34, theme, body, `ls ~/stack ${tools.join(' ')}`);
 }
 
 async function statsCard(themeName) {
@@ -366,9 +372,9 @@ const LANG_COLORS = { Python: '#3572A5', TypeScript: '#3178c6', JavaScript: '#f1
 
 async function projectsHeadingCard(themeName) {
   const theme = THEMES[themeName];
-  let body = `<text class="fade" x="56" y="62" font-size="27" font-weight="700">$ ls ~/projects</text>`;
+  let body = `${headingMark(theme, 56, 42)}<text class="fade" x="90" y="62" font-size="27" font-weight="700">ls ~/projects</text>`;
   for (let i = 0; i < 12; i++) body += sq(430 + i * 30, 40, 20, theme.squares[i % 5], i * 3, 4);
-  return card(1280, 96, theme, body, '$ ls ~/projects');
+  return card(1280, 96, theme, body, 'ls ~/projects');
 }
 
 async function projectCard(themeName, project, idx) {
@@ -414,13 +420,13 @@ ${iconSvg(link.label, 34, 28, 44, theme)}
 
 async function footerCard(themeName) {
   const theme = THEMES[themeName];
-  let body = `<text class="fade" x="56" y="62" font-size="24">$ git push origin main</text>`;
+  let body = `${headingMark(theme, 56, 42)}<text class="fade" x="90" y="62" font-size="24">git push origin main</text>`;
   for (let i = 0; i < 36; i++) {
     body += sq(56 + i * 30, 88, 22, theme.squares[Math.min(4, Math.floor(i / 9) + 1)], i * 2, 5);
   }
   body += `<text class="sub fade" ${delay(80)} x="56" y="156" font-size="21">Everything up-to-date</text>`;
   body += `<text class="sub fade" ${delay(86)} x="1224" y="156" font-size="18" text-anchor="end">@${esc(config.username)}</text>`;
-  return card(1280, 190, theme, body, `$ git push origin main Everything up-to-date @${config.username}`);
+  return card(1280, 190, theme, body, `git push origin main Everything up-to-date @${config.username}`);
 }
 
 // ---- render all + README ----
