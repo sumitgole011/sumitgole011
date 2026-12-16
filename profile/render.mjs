@@ -232,7 +232,8 @@ async function aboutCard(themeName) {
 }
 
 const ICON_KEYS = {
-  Python: 'siPython', Flask: 'siFlask', LangChain: 'siLangchain', React: 'siReact',
+  Python: 'siPython', Flask: 'siFlask', LangChain: 'siLangchain', LangGraph: 'siLanggraph',
+  Django: 'siDjango', MySQL: 'siMysql', 'Scikit-Learn': 'siScikitlearn', React: 'siReact',
   TypeScript: 'siTypescript', JavaScript: 'siJavascript', PostgreSQL: 'siPostgresql',
   SQLite: 'siSqlite', Streamlit: 'siStreamlit', Cloudflare: 'siCloudflare',
   'Hugging Face': 'siHuggingface', Pandas: 'siPandas', NumPy: 'siNumpy',
@@ -244,7 +245,7 @@ function iconSvg(label, x, y, size, theme) {
   const icon = simpleIcons[ICON_KEYS[label]];
   if (!icon) {
     // Simple line/text fallback (e.g. LinkedIn, not in simple-icons)
-    const initials = label === 'LinkedIn' ? 'in' : label.slice(0, 2);
+    const initials = { LinkedIn: 'in', ChromaDB: 'Ch', 'Power BI': 'PB', Azure: 'Az', AWS: 'AW' }[label] || label.slice(0, 2);
     return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="8" fill="${theme.squares[3]}"/>
 <text x="${x + size / 2}" y="${y + size / 2 + size * 0.24}" font-size="${size * 0.52}" font-weight="700" text-anchor="middle" fill="#FFFFFF">${esc(initials)}</text>`;
   }
