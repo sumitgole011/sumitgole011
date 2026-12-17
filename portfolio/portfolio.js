@@ -68,8 +68,11 @@
     if (id === "contact" && window.innerWidth <= 900) {
       var links = target.querySelector(".contact-links");
       if (links) {
+        /* land higher than the bare minimum so the contact heading's
+           first lines show under the header too, while all four
+           buttons stay in a 393x852 viewport (bottom ~722px) */
         var linksDest = links.getBoundingClientRect().top + window.scrollY
-          - Math.min(540, window.innerHeight * 0.64);
+          - Math.min(620, window.innerHeight * 0.73);
         dest = Math.max(dest, linksDest);
       }
     }
@@ -134,9 +137,51 @@
   if (hasGsap && !reduced) {
     gsap.from(".hero-name .char", {
       yPercent: 110, rotate: 4, opacity: 0, duration: 0.65,
-      stagger: 0.025, ease: "power4.out", delay: 0
+      stagger: 0.025, ease: "power4.out", delay: 0,
+      /* clear inline transform so the CSS hover-wave classes below
+         (transform/color) are not overridden by GSAP's inline style */
+      clearProps: "all"
     });
     gsap.from(".hero-photo", { x: 40, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.1 });
+  }
+
+  /* ---- hero letters: hover / tap wave ----
+     Persistent class state (CSS transition), NOT a transient GSAP
+     timeline: a 0.22s tween completes between frames on low-fps
+     devices/samplers and was never observable live. The lifted
+     yellow state now holds for as long as the letter is hovered,
+     and ~0.8s after a tap. No GSAP dependency. */
+  if (!reduced) {
+    var heroChars = Array.prototype.slice.call(
+      document.querySelectorAll(".hero-name .char"));
+    var setWave = function (i, on) {
+      heroChars.forEach(function (el, j) {
+        el.classList.toggle("wave-main", on && j === i);
+        el.classList.toggle("wave-side", on && Math.abs(j - i) === 1);
+      });
+    };
+    heroChars.forEach(function (ch, i) {
+      var tapTimer = null;
+      ch.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "touch") setWave(i, true);
+      });
+      ch.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "touch") setWave(i, false);
+      });
+      ch.addEventListener("pointerdown", function () {
+        setWave(i, true);
+        if (tapTimer) clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { setWave(i, false); }, 800);
+      });
+    });
+    var heroName = document.querySelector(".hero-name");
+    if (heroName) {
+      heroName.addEventListener("pointerleave", function (e) {
+        /* touch taps fire pointerleave right after pointerup; the
+           tap timer above owns clearing the wave in that case */
+        if (e.pointerType !== "touch") setWave(-1, false);
+      });
+    }
   }
 
   /* ---- scroll reveals ---- */
@@ -315,22 +360,6 @@
       window.addEventListener("resize", setProgress);
       setProgress();
     }
-
-    /* ---- hero letters: hover / tap wave ---- */
-    document.querySelectorAll(".hero-name .char").forEach(function (ch, i, all) {
-      var wave = function () {
-        [i - 1, i, i + 1].forEach(function (j, k) {
-          var el = all[j];
-          if (!el) return;
-          var lift = k === 1 ? -22 : -11;
-          gsap.timeline({ overwrite: "auto" })
-            .to(el, { y: lift, color: "#ffe600", duration: 0.22, ease: "power2.out" })
-            .to(el, { y: 0, color: "", duration: 0.65, ease: "elastic.out(1, 0.45)", clearProps: "color" });
-        });
-      };
-      ch.addEventListener("pointerenter", wave);
-      ch.addEventListener("pointerdown", wave);
-    });
 
     /* ---- hero portrait: scroll parallax + desktop pointer tilt ---- */
     var heroPhoto = document.querySelector(".hero-photo");
