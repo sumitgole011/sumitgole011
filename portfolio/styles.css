@@ -366,3 +366,35 @@ section[id],footer[id],main[id]{scroll-margin-top:5rem}
   .hero-photo img{position:static;width:100%;height:auto}
   .hero-copy{padding-bottom:2.2rem}
 }
+
+/* ---------- live-verification fixes (2026-12-17) ----------
+   Photo: feather every edge of the cut-out (radial ellipse intersected
+   with the bottom fade) so the full-width shoulders dissolve into the
+   hero instead of reading as a red rectangular panel; soften the smoke
+   behind it and the red drop-shadow; tame the pink duotone cast. */
+.hero-smoke{background:
+  radial-gradient(42% 38% at 80% 30%,rgba(224,30,30,.26),transparent 62%),
+  radial-gradient(45% 55% at 8% 85%,rgba(122,13,13,.45),transparent 65%),
+  radial-gradient(30% 30% at 55% 60%,rgba(224,30,30,.12),transparent 70%),var(--black)}
+.hero-photo{right:clamp(1rem,4vw,4rem);top:clamp(7rem,16svh,10rem);width:min(34vw,500px)}
+.hero-photo img{filter:saturate(.82) contrast(1.05) drop-shadow(-10px 8px 20px rgba(224,30,30,.22)) drop-shadow(0 14px 24px rgba(0,0,0,.5));
+  -webkit-mask-image:radial-gradient(ellipse 72% 80% at 50% 40%,#000 52%,transparent 76%),linear-gradient(to bottom,#000 70%,transparent 98%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 72% 80% at 50% 40%,#000 52%,transparent 76%),linear-gradient(to bottom,#000 70%,transparent 98%);
+  mask-composite:intersect}
+#scrollProgress{height:4px}
+@media (max-width:900px){
+  .hero-smoke{background:
+    radial-gradient(55% 26% at 88% 16%,rgba(224,30,30,.20),transparent 62%),
+    radial-gradient(55% 30% at 0% 78%,rgba(122,13,13,.32),transparent 65%),var(--black)}
+  .eyebrow{position:relative;z-index:3;max-width:62%}
+  .hero-photo{width:min(42vw,168px);right:.2rem;top:9.4rem}
+  /* contact: compact on mobile so heading + card + buttons fit better */
+  .contact{padding-top:3.2rem}
+  .contact-title{font-size:clamp(2.4rem,11vw,3.4rem)}
+  .contact-grid{margin:1.1rem 0;gap:1rem}
+  .contact-sub{font-size:1rem}
+  .contact-card{padding:1rem}
+  .contact-card p{padding:.4rem 0}
+  .contact-links{margin-bottom:2rem}
+}

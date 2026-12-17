@@ -65,6 +65,14 @@
     var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     var dest = id === "top" ? 0
       : Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+    if (id === "contact" && window.innerWidth <= 900) {
+      var links = target.querySelector(".contact-links");
+      if (links) {
+        var linksDest = links.getBoundingClientRect().top + window.scrollY
+          - Math.min(540, window.innerHeight * 0.64);
+        dest = Math.max(dest, linksDest);
+      }
+    }
     if (reduced || !window.requestAnimationFrame) {
       window.scrollTo({ top: dest, behavior: "instant" });
     } else {
@@ -125,10 +133,10 @@
   });
   if (hasGsap && !reduced) {
     gsap.from(".hero-name .char", {
-      yPercent: 110, rotate: 4, opacity: 0, duration: 0.9,
-      stagger: 0.035, ease: "power4.out", delay: 0.1
+      yPercent: 110, rotate: 4, opacity: 0, duration: 0.65,
+      stagger: 0.025, ease: "power4.out", delay: 0
     });
-    gsap.from(".hero-photo", { x: 60, opacity: 0, duration: 1.1, ease: "power3.out", delay: 0.35 });
+    gsap.from(".hero-photo", { x: 40, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.1 });
   }
 
   /* ---- scroll reveals ---- */
@@ -220,9 +228,20 @@
         wrap.classList.toggle("is-list", layout === "list");
       };
       if (hasGsap && window.Flip && !reduced) {
-        var state = Flip.getState(wrap.querySelectorAll(".stack-card"));
+        var cards = wrap.querySelectorAll(".stack-card");
+        if (wrap._flipTween) wrap._flipTween.progress(1);
+        gsap.killTweensOf(cards);
+        gsap.set(cards, { clearProps: "transform,opacity" });
+        var state = Flip.getState(cards);
         apply();
-        Flip.from(state, { duration: 0.65, ease: "power3.inOut", stagger: 0.03, absolute: true });
+        var clearFlip = function () {
+          gsap.set(cards, { clearProps: "transform,width,height,position,top,left,opacity" });
+          wrap._flipTween = null;
+        };
+        wrap._flipTween = Flip.from(state, {
+          duration: 0.65, ease: "power3.inOut", stagger: 0.03, absolute: true,
+          onComplete: clearFlip, onInterrupt: clearFlip
+        });
       } else {
         apply();
       }
@@ -303,10 +322,10 @@
         [i - 1, i, i + 1].forEach(function (j, k) {
           var el = all[j];
           if (!el) return;
-          var lift = k === 1 ? -16 : -8;
+          var lift = k === 1 ? -22 : -11;
           gsap.timeline({ overwrite: "auto" })
-            .to(el, { y: lift, color: "#ffe600", duration: 0.16, ease: "power2.out" })
-            .to(el, { y: 0, color: "", duration: 0.45, ease: "elastic.out(1, 0.45)", clearProps: "color" });
+            .to(el, { y: lift, color: "#ffe600", duration: 0.22, ease: "power2.out" })
+            .to(el, { y: 0, color: "", duration: 0.65, ease: "elastic.out(1, 0.45)", clearProps: "color" });
         });
       };
       ch.addEventListener("pointerenter", wave);
@@ -355,7 +374,7 @@
     var chips = document.querySelectorAll(".stat-chips li");
     if (chips.length) {
       gsap.from(chips, {
-        scale: 0.7, opacity: 0, y: 14, duration: 0.55, delay: 0.75,
+        scale: 0.7, opacity: 0, y: 14, duration: 0.55, delay: 0.35,
         stagger: 0.09, ease: "back.out(2.2)", clearProps: "scale"
       });
       chips.forEach(function (chip, idx) {
@@ -367,7 +386,7 @@
         var targets = nums.map(Number);
         var state = { p: 0 };
         gsap.to(state, {
-          p: 1, duration: 1.1, delay: 0.85 + idx * 0.09, ease: "power2.out",
+          p: 1, duration: 1.1, delay: 0.45 + idx * 0.09, ease: "power2.out",
           onUpdate: function () {
             var n = 0;
             strong.textContent = finalText.replace(/\d+/g, function () {
@@ -499,7 +518,7 @@
         var finalWord = btn.getAttribute("data-word");
         var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ■/01";
         var frame = 0;
-        var totalFrames = 16;
+        var totalFrames = 22;
         if (stage) stage.setAttribute("aria-live", "off");
         gsap.fromTo(word,
           { rotationX: -72, transformPerspective: 700, transformOrigin: "50% 100%" },
@@ -515,7 +534,7 @@
           }
           word.textContent = out;
           if (frame < totalFrames) {
-            scrambleTimer = requestAnimationFrame(function () { setTimeout(tick, 26); });
+            scrambleTimer = requestAnimationFrame(function () { setTimeout(tick, 32); });
           } else {
             word.textContent = finalWord;
             if (stage) stage.setAttribute("aria-live", "polite");
