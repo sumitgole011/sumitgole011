@@ -1,476 +1,240 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sumit Gole is an Applied AI &amp; Python developer in Bengaluru building source-grounded RAG apps, Flask backends, and analytics dashboards.">
-  <meta name="author" content="Sumit Gole">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9E5DE">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0B">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Sumit Gole | Applied AI &amp; Python Developer">
-  <meta property="og:description" content="I build AI tools that show their sources. Source-grounded RAG, Python backends, and analytics — with demos and test results.">
-  <meta property="og:url" content="https://sumitgole011.github.io/sumitgole011/">
-  <meta property="og:image" content="https://sumitgole011.github.io/sumitgole011/assets/sumit.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sumit Gole | Applied AI &amp; Python Developer">
-  <meta name="twitter:description" content="I build AI tools that show their sources.">
-  <meta name="twitter:image" content="https://sumitgole011.github.io/sumitgole011/assets/sumit.webp">
-  <meta property="og:image:alt" content="Portrait of Sumit Gole">
-  <link rel="canonical" href="https://sumitgole011.github.io/sumitgole011/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='40' height='40' rx='8' fill='%23F08A80'/%3E%3Crect x='54' y='6' width='40' height='40' rx='8' fill='%23E1141A'/%3E%3Crect x='6' y='54' width='40' height='40' rx='8' fill='%23E1141A'/%3E%3Crect x='54' y='54' width='40' height='40' rx='8' fill='%239A0B10'/%3E%3C/svg%3E">
-  <script>
-    // Theme + JS flag before first paint: saved choice wins, else OS preference.
-    (function () {
-      document.documentElement.classList.add('js');
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
-      var theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=20261216e">
-  <script src="portfolio.js?v=20261216d" defer></script>
-  <title>Sumit Gole | Applied AI &amp; Python Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumit Gole — Applied AI &amp; Python Developer</title>
+<meta name="description" content="Sumit Gole is a Bengaluru-based Applied AI and Python developer building source-grounded RAG tools, tested backends, and validated data dashboards. Open to work, immediately available, willing to relocate.">
+<meta property="og:title" content="Sumit Gole — Applied AI &amp; Python Developer">
+<meta property="og:description" content="I build AI tools that show their sources. RAG · LangChain · LangGraph · Flask · Power BI">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/sumit.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230a0505'/%3E%3Crect x='18' y='18' width='26' height='26' rx='5' fill='%23e01e1e'/%3E%3Ctext x='58' y='78' font-size='52' font-family='Arial Black,Arial' font-weight='900' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- Loader (JS only, fast, reduced-motion safe) -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <p class="loader-name">Sumit Gole</p>
-    <div class="loader-centre">
-      <div class="loader-squares" id="loader-squares"></div>
-      <p class="loader-caption">Building squares</p>
-    </div>
-    <p class="loader-count" id="loader-count">000</p>
-    <div class="loader-progress"><span id="loader-bar"></span></div>
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="Sumit Gole — home"><span class="brand-squares" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SG.</a>
+  <p class="availability"><span class="dot" aria-hidden="true"></span> Available for work</p>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuOverlay">Menu <span aria-hidden="true">≡</span></button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" hidden>
+  <nav aria-label="Menu">
+    <a href="#stack"><span>01</span>Stack</a>
+    <a href="#architecture"><span>02</span>Architecture</a>
+    <a href="#projects"><span>03</span>Projects</a>
+    <a href="#experience"><span>04</span>Experience</a>
+    <a href="#principles"><span>05</span>Principles</a>
+    <a href="#contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:sumitgole011@gmail.com">sumitgole011@gmail.com</a>
+    <a href="https://github.com/sumitgole011" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/sumit-gole011" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="assets/Sumit_Gole.pdf" download data-resume>Download résumé ↓</a>
   </div>
+</div>
 
-  <!-- Fixed chrome -->
-  <header class="chrome">
-    <button class="pill pill-menu" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu-overlay" aria-expanded="false">
-      <span class="burger" aria-hidden="true"><i></i><i></i></span> Menu
-    </button>
-    <p class="pill pill-time"><span class="pill-time-label">Local time</span> <span id="local-time">Bengaluru, India</span></p>
-  </header>
-
-  <button class="pull-cord" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Pull for dark mode">
-    <span class="cord" aria-hidden="true"></span>
-    <span class="cord-knob" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </button>
-
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle class="ring-track" cx="24" cy="24" r="21"></circle>
-      <circle class="ring-progress" id="ring-progress" cx="24" cy="24" r="21"></circle>
-    </svg>
-    <span aria-hidden="true">↑</span>
-  </button>
-
-  <!-- Full-screen menu -->
-  <div class="overlay menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="overlay-top">
-      <p class="mono-label">Sumit Gole</p>
-      <button class="pill pill-close" type="button" data-close-menu>Close</button>
+<main id="main">
+<!-- ================= HERO (black / red poster) ================= -->
+<section class="hero" id="top">
+  <div class="hero-smoke" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Available for work · Bengaluru, India · Immediate joiner</p>
+    <h1 class="hero-name" aria-label="Sumit Gole">
+      <span class="line" data-split>SUMIT</span>
+      <span class="line red" data-split>GOLE</span>
+    </h1>
+    <p class="hero-role reveal">Applied AI &amp; Python Developer — <strong>I build AI tools that show their sources.</strong></p>
+    <p class="hero-sub reveal">CS graduate (ITM / RGPV, 2026), ex-intern at Ethara.ai where I evaluated ~30 LLM responses a day, AZ-900 certified. RAG systems, tested backends, and dashboards with the receipts attached.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-red" href="#projects">Explore Work ↓</a>
+      <a class="btn btn-outline" href="#contact">Let's Talk</a>
+      <a class="btn btn-outline" href="assets/Sumit_Gole.pdf" download data-resume>Download Résumé ↓</a>
     </div>
-    <nav class="menu-links" aria-label="Main navigation">
-      <a href="#home"><span class="menu-num">00</span>Home</a>
-      <a href="#about"><span class="menu-num">01</span>About</a>
-      <a href="#projects"><span class="menu-num">02</span>Work</a>
-      <a href="#story"><span class="menu-num">03</span>Story</a>
-      <a href="#contact"><span class="menu-num">04</span>Contact</a>
-    </nav>
-    <div class="overlay-bottom mono-label">
-      <span>Bengaluru, India</span>
-      <span id="menu-time">Local time</span>
-      <a href="mailto:sumitgole011@gmail.com">sumitgole011@gmail.com</a>
-    </div>
+    <p class="hero-links reveal">
+      <a href="mailto:sumitgole011@gmail.com">Email</a> ·
+      <a href="https://github.com/sumitgole011" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/sumit-gole011" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://www.instagram.com/sumit._.g" target="_blank" rel="noopener">Instagram</a>
+    </p>
+    <ul class="stat-chips reveal" aria-label="Highlights">
+      <li><strong>~30</strong> LLM responses evaluated / day</li>
+      <li><strong>8/10</strong> evidence in top-2 passages</li>
+      <li><strong>33/33</strong> API acceptance checks</li>
+      <li><strong>AZ-900</strong> certified</li>
+    </ul>
   </div>
+  <figure class="hero-photo reveal">
+    <img src="assets/sumit.webp" alt="Portrait of Sumit Gole" width="640" height="800" fetchpriority="high">
+  </figure>
+  <div class="stripe stripe-red" aria-hidden="true"><div class="stripe-track" data-marquee="PYTHON ■ RAG ■ LANGCHAIN ■ LANGGRAPH ■ FLASK ■ CHROMADB ■ "></div></div>
+</section>
 
-  <!-- Ability card overlay -->
-  <div class="overlay ability-overlay" id="ability-overlay" role="dialog" aria-modal="true" aria-labelledby="ability-title" hidden>
-    <div class="ability-card">
-      <div class="ability-head">
-        <img src="assets/sumit.webp" width="758" height="669" alt="" class="ability-photo">
-        <div>
-          <p class="mono-label">Ability card</p>
-          <p class="ability-title" id="ability-title">Sumit Gole</p>
-          <p class="ability-role">Applied AI &amp; Python Developer</p>
-        </div>
-        <button class="pill pill-close" type="button" data-close-ability>Close</button>
-      </div>
-      <div class="ability-squares" id="ability-squares" aria-hidden="true"></div>
-      <div class="ability-stats">
-        <div><strong>263</strong><span>commits</span></div>
-        <div><strong>12</strong><span>public repos</span></div>
-        <div><strong>313</strong><span>contributions / year</span></div>
-        <div><strong>31-day</strong><span>longest streak</span></div>
-      </div>
-      <div class="ability-groups">
-        <div>
-          <p class="ability-group-title">AI &amp; retrieval</p>
-          <p>Python · LangChain · LangGraph · Hugging Face · ChromaDB · RAG · LLM evaluation</p>
-          <a href="https://github.com/sumitgole011/Mental-Health-RAG-Bot/blob/main/docs/retrieval-evaluation.md">See the retrieval pilot</a>
-        </div>
-        <div>
-          <p class="ability-group-title">Web &amp; backend</p>
-          <p>Flask · Django · REST APIs · Streamlit · JavaScript · HTML5 · CSS · MySQL · Azure</p>
-          <a href="https://github.com/sumitgole011/YT-Video-Summarizer">See the Flask REST API</a>
-        </div>
-        <div>
-          <p class="ability-group-title">Data &amp; analytics</p>
-          <p>Power BI · Excel · Pandas · NumPy · Scikit-Learn · Matplotlib · Git</p>
-          <a href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio/blob/main/validate_all.py">See the dataset checks</a>
-        </div>
-      </div>
+<!-- ================= PHILOSOPHY ================= -->
+<section class="philosophy">
+  <p class="kicker reveal">Philosophy</p>
+  <p class="philosophy-text" id="philosophyText">I checked AI answers for a living. Now I build tools you can check — every answer carries its source, every dashboard its validated data, every API its tests.</p>
+</section>
+
+<!-- ================= STACK (cream) ================= -->
+<section class="section cream" id="stack">
+  <div class="section-head">
+    <div><p class="kicker reveal">01 — Tech Stack &amp; Domains</p><h2 class="reveal">SIX DOMAINS,<br>ONE TOOLKIT.</h2></div>
+    <div class="toggle reveal" role="group" aria-label="Stack layout">
+      <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+      <button type="button" data-layout="list" aria-pressed="false">List</button>
     </div>
   </div>
+  <div class="stack-wrap is-grid" id="stackWrap">
+    <article class="stack-card reveal"><span class="card-num">/01</span><h3>Generative AI &amp; RAG</h3><p>Retrieval pipelines that quote their documents — and admit when the documents don't cover a question.</p><ul class="tags"><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>Prompt Design</li><li>LLM Evaluation</li><li>Hugging Face Embeddings</li><li>TF-IDF</li><li>Hybrid Search</li><li>Reciprocal Rank Fusion</li></ul></article>
+    <article class="stack-card reveal"><span class="card-num">/02</span><h3>Backend &amp; APIs</h3><p>REST APIs with session authentication, role-based permissions, and regression tests on the access rules.</p><ul class="tags"><li>Python</li><li>Flask</li><li>Django</li><li>Node.js</li><li>REST APIs</li><li>Streamlit</li><li>SQL</li></ul></article>
+    <article class="stack-card reveal"><span class="card-num">/03</span><h3>Frontend</h3><p>Interfaces for booking flows, dashboards, and portfolio sites — built and browser-tested end to end.</p><ul class="tags"><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Canva</li></ul></article>
+    <article class="stack-card reveal"><span class="card-num">/04</span><h3>Data &amp; BI</h3><p>Validated datasets first, dashboards second — revenue, churn, and margin numbers you can trace back.</p><ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Pandas</li><li>NumPy</li><li>Scikit-Learn</li><li>Matplotlib</li><li>Seaborn</li></ul></article>
+    <article class="stack-card reveal"><span class="card-num">/05</span><h3>Databases &amp; Cloud</h3><p>Vector stores for retrieval, relational stores for transactions, deployed on cloud platforms.</p><ul class="tags"><li>ChromaDB</li><li>MySQL</li><li>SQLite</li><li>Cloudflare D1</li><li>Firestore</li><li>Azure</li><li>AWS</li><li>Vercel</li></ul></article>
+    <article class="stack-card reveal"><span class="card-num">/06</span><h3>Testing &amp; Tools</h3><p>Acceptance checks, offline test cases, and browser-based functional testing before anything ships.</p><ul class="tags"><li>API Acceptance Testing</li><li>Regression Testing</li><li>Git</li><li>GitHub</li><li>Firebase Auth</li><li>Cloudflare Workers</li></ul></article>
+  </div>
+</section>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <button class="hero-badge" id="ability-open" type="button" aria-haspopup="dialog" aria-controls="ability-overlay" aria-expanded="false">
-          <span class="status-dot" aria-hidden="true"></span> Applied AI &amp; Python Developer<span class="badge-extra"> — tap for ability card</span>
-        </button>
-        <figure class="hero-portrait-wrap">
-          <img class="hero-portrait" src="assets/sumit.webp" width="758" height="669" fetchpriority="high" decoding="async"
-               alt="Portrait of Sumit Gole smiling outdoors">
-        </figure>
-        <h1 class="hero-title" id="hero-title">
-          <span class="line-ink">I build AI tools</span>
-          <span class="line-grey">that show their sources.</span>
-        </h1>
-        <p class="hero-sub">I’m Sumit Gole, a Bengaluru-based developer. Every answer my tools give carries the passage it came from — and when the documents don’t cover a question, they say so instead of guessing.</p>
-
-        <div class="role-card" aria-hidden="true">
-          <div class="role-card-head"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="role-flip" id="role-flip">RAG developer</p>
-        </div>
-        <p class="sr-only">Roles: RAG developer, Python backend developer, LangGraph builder, data storyteller.</p>
-
-        <div class="hero-actions">
-          <a class="pill pill-solid" href="#projects">Explore my work</a>
-          <a class="pill pill-outline" href="https://github.com/sumitgole011">GitHub</a>
-        </div>
-      </div>
-      <div class="hero-foot mono-label">
-        <span><span class="status-dot" aria-hidden="true"></span> CS graduate, ITM Gwalior · Ex-intern, Ethara AI</span>
-        <span>Scroll to explore ↓</span>
-      </div>
-    </section>
-
-    <!-- Visible stack strip -->
-    <section class="stack-strip" aria-label="Core stack">
-      <p class="mono-label">Stack</p>
-      <p class="stack-names">Python · LangGraph · LangChain · ChromaDB · Flask · Streamlit · Scikit-Learn · Pandas · MySQL · JavaScript · Power BI · Azure</p>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <p class="mono-label reveal">01 — About</p>
-      <h2 class="big-heading reveal" id="about-title">
-        <span class="line-ink">Checked answers</span>
-        <span class="line-grey">for a living. Now I build</span>
-        <span class="line-grey">tools you can check.</span>
-      </h2>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>At <strong>Ethara AI</strong>, I checked AI answers for accuracy. Now I build tools that let you <em>check for yourself</em>: every answer carries the passage it came from, and when the documents don’t cover a question, the tool says so instead of guessing.</p>
-          <p>I studied computer science at the Institute of Technology and Management (ITM) in Gwalior, graduating in 2026. My favourite part of building an AI app is testing a simple question: <em>can I find the source behind its answer?</em></p>
-          <p>That same habit runs through the rest of my work — booking systems with tests for the overlap cases, dashboards built on validated data, and APIs that deny access they shouldn’t grant.</p>
-        </div>
-        <figure class="about-figure reveal">
-          <img src="assets/studio.webp" width="1350" height="900" loading="lazy" decoding="async"
-               alt="A miniature developer’s desk with a lavender computer, an open notebook, and an orange chair">
-          <figcaption class="mono-label">The desk, roughly</figcaption>
-        </figure>
-      </div>
-      <ol class="gitlog reveal" aria-label="What I am doing, as a git log">
-        <li><span class="gitlog-hash">a1b2c3d</span><span class="gitlog-head">(HEAD -&gt; main)</span><span>Building source-grounded RAG apps and Python backends</span><span class="gitlog-date">today</span></li>
-        <li><span class="gitlog-hash">e4f5a6b</span><span>Learning LangGraph agents and LLM evaluation</span><span class="gitlog-date">this week</span></li>
-        <li><span class="gitlog-hash">c7d8e9f</span><span>Shipped AURA salon booking and Mental Health Buddy</span><span class="gitlog-date">last month</span></li>
-        <li><span class="gitlog-hash">0a1b2c3</span><span>Started coding in public on GitHub</span><span class="gitlog-date">2024</span></li>
+<!-- ================= ARCHITECTURE (dark, pinned scale) ================= -->
+<section class="section arch" id="architecture">
+  <p class="kicker reveal">02 — System Architecture</p>
+  <h2 class="reveal">HOW MY RAG<br>PIPELINE ANSWERS.</h2>
+  <div class="arch-stage">
+    <div class="arch-card" id="archCard">
+      <p class="arch-card-title">■ SOURCE-GROUNDED RAG — END TO END</p>
+      <ol class="pipeline">
+        <li><span>1</span><strong>Documents</strong><small>Wellbeing texts, transcripts, destination records</small></li>
+        <li><span>2</span><strong>Chunking</strong><small>Up to 1,000 chars, 200-char overlap</small></li>
+        <li><span>3</span><strong>Hybrid retrieval</strong><small>TF-IDF + Hugging Face embeddings</small></li>
+        <li><span>4</span><strong>Rank fusion</strong><small>Reciprocal Rank Fusion merges both rankings</small></li>
+        <li><span>5</span><strong>ChromaDB</strong><small>Top passages retrieved with their source text</small></li>
+        <li><span>6</span><strong>Answer + quote</strong><small>Flask / Streamlit UI shows the supporting passage</small></li>
       </ol>
-    </section>
+      <p class="arch-note">Measured, not vibes: the top-2 passages held the reference evidence for <strong>8 of 10</strong> pilot questions — vs 5 of 10 for maximal marginal relevance.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- ============ WORK (black) ============ -->
-    <section class="section work" id="projects" aria-labelledby="projects-title">
-      <p class="mono-label reveal">02 — Work</p>
-      <h2 class="big-heading reveal" id="projects-title">
-        <span class="line-ink">Selected work,</span>
-        <span class="line-grey">with the receipts.</span>
-      </h2>
-      <p class="work-intro reveal">Six projects, each with a demo, a test run, or an experiment you can open. Pick a door, or scroll the stack.</p>
+<!-- ================= PROJECTS (dark, numbered stacked cards) ================= -->
+<section class="section projects" id="projects">
+  <p class="kicker reveal">03 — Selected Projects</p>
+  <h2 class="reveal">WORK WITH<br>THE RECEIPTS.</h2>
+  <div class="project-stack">
+    <article class="project-card reveal">
+      <div class="project-media"><img src="assets/mental-health.webp" alt="Mental Health Conversational RAG Bot interface showing a quoted source" loading="lazy"><span class="live-pill">SOURCE-GROUNDED</span></div>
+      <div class="project-body"><p class="project-num">01</p><p class="project-kind">AI &amp; Retrieval</p><h3>Mental Health Conversational RAG Bot</h3>
+      <p>Flask assistant over two wellbeing documents. TF-IDF + embedding rankings fused with reciprocal rank fusion; every answer displays its supporting quotation. Top-2 evidence: <strong>8/10</strong> pilot questions.</p>
+      <ul class="tags"><li>Flask</li><li>TF-IDF</li><li>Embeddings</li><li>RRF</li></ul>
+      <p class="project-links"><a href="https://github.com/sumitgole011/Mental-Health-RAG-Bot" target="_blank" rel="noopener" aria-label="Mental Health Conversational RAG Bot — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-media art art-travel" aria-hidden="true"><span>✈</span><strong>LANGGRAPH ROUTING</strong></div>
+      <div class="project-body"><p class="project-num">02</p><p class="project-kind">AI Agents</p><h3>Multi-Modal Travel Agent</h3>
+      <p>LangGraph workflow retrieving destination records from ChromaDB with web-search fallback, showing itineraries, weather forecasts, and images in Streamlit. <strong>12</strong> offline tests cover routing, weather timeouts, and provider fallbacks.</p>
+      <ul class="tags"><li>LangGraph</li><li>ChromaDB</li><li>Streamlit</li><li>Python</li></ul>
+      <p class="project-links"><a href="https://github.com/sumitgole011/Multi-modal-travel-agent" target="_blank" rel="noopener" aria-label="Multi-Modal Travel Agent — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-media art art-yt" aria-hidden="true"><span>▶</span><strong>ASK THE VIDEO</strong></div>
+      <div class="project-body"><p class="project-num">03</p><p class="project-kind">AI &amp; APIs</p><h3>YouTube Transcript Q&amp;A</h3>
+      <p>Flask REST API — <code>POST /ask</code> retrieves transcript passages from ChromaDB and returns a generated answer as JSON. Hugging Face embeddings with 1,000-character chunks and 200-character overlap.</p>
+      <ul class="tags"><li>Flask</li><li>REST API</li><li>ChromaDB</li><li>LangChain</li></ul>
+      <p class="project-links"><a href="https://github.com/sumitgole011/YT-Video-Summarizer" target="_blank" rel="noopener" aria-label="YouTube Transcript Q and A — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-media"><img src="assets/aura.webp" alt="AURA salon booking interface with appointment form" loading="lazy"><span class="live-pill">● LIVE SITE</span></div>
+      <div class="project-body"><p class="project-num">04</p><p class="project-kind">Full-Stack · Live</p><h3>AURA Salon Booking &amp; Billing</h3>
+      <p>Transactional appointment booking on Cloudflare D1 — duplicate and overlapping slots rejected with HTTP 409. React interface, Cloudflare Workers for price calculations and invoices. <strong>33/33</strong> API acceptance checks passed.</p>
+      <ul class="tags"><li>React</li><li>Cloudflare Workers</li><li>D1</li></ul>
+      <p class="project-links"><a href="https://aura-salon-booking.sumitg.workers.dev/" target="_blank" rel="noopener" aria-label="AURA Salon Booking — live site">Live Site ↗</a><a href="https://github.com/sumitgole011/aura-salon-booking" target="_blank" rel="noopener" aria-label="AURA Salon Booking — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-media art art-team" aria-hidden="true"><span>✓</span><strong>WHO CAN CHANGE WHAT</strong></div>
+      <div class="project-body"><p class="project-num">05</p><p class="project-kind">Backend</p><h3>Team Task Manager</h3>
+      <p>Flask REST APIs for project creation, team membership, task assignment, and status tracking — session-based authentication and role-based permissions, verified by <strong>29/29</strong> regression tests.</p>
+      <ul class="tags"><li>Flask</li><li>REST APIs</li><li>RBAC</li><li>SQL</li></ul>
+      <p class="project-links"><a href="https://github.com/sumitgole011/Team-task-Manager" target="_blank" rel="noopener" aria-label="Team Task Manager — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-media"><img src="assets/saas.webp" alt="SaaS revenue and churn Power BI dashboard" loading="lazy"><span class="live-pill">DASHBOARDS</span></div>
+      <div class="project-body"><p class="project-num">06</p><p class="project-kind">Data &amp; BI</p><h3>Industry Analytics Portfolio</h3>
+      <p>Four industry Power BI projects on validated datasets with DAX measures — including SaaS revenue &amp; churn analysis over 4,320 records tracking MRR, churn, and net revenue retention.</p>
+      <ul class="tags"><li>Power BI</li><li>DAX</li><li>Python</li><li>Excel</li></ul>
+      <p class="project-links"><a href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio" target="_blank" rel="noopener" aria-label="Industry Analytics Portfolio — GitHub repository">GitHub Repo ↗</a></p></div>
+    </article>
+  </div>
+</section>
 
-      <div class="doors reveal" role="group" aria-label="Filter projects by category">
-        <button type="button" class="door" data-filter="all" aria-pressed="true"><span class="door-count">06</span><span class="door-name">Everything</span></button>
-        <button type="button" class="door" data-filter="ai" aria-pressed="false"><span class="door-count">03</span><span class="door-name">AI &amp; Retrieval</span></button>
-        <button type="button" class="door" data-filter="backend" aria-pressed="false"><span class="door-count">02</span><span class="door-name">Full-stack &amp; Backend</span></button>
-        <button type="button" class="door" data-filter="analytics" aria-pressed="false"><span class="door-count">01</span><span class="door-name">Analytics</span></button>
-      </div>
-      <p class="mono-label project-count" id="project-count" role="status">6 projects</p>
+<!-- ================= EXPERIENCE (cream) ================= -->
+<section class="section cream" id="experience">
+  <p class="kicker reveal">04 — Experience &amp; Education</p>
+  <h2 class="reveal">WHERE I'VE BEEN.</h2>
+  <ol class="timeline">
+    <li class="reveal"><p class="when">Dec 2026 — Present</p><div><h3>AI Web Development Intern · InAmigos Foundation</h3><p>Built and submitted 5 portfolio websites with Node.js backends. Validated one with 18/18 browser-based functional checks — search, project filters, theme switching, case-study dialogs, page links, and images all passing.</p></div></li>
+    <li class="reveal"><p class="when">Dec 2025 — May 2026</p><div><h3>LLM Post Trainee Intern · Ethara.ai</h3><p>Evaluated ~30 LLM responses a day against reference answers, wrote test prompts, and reported accuracy as the share marked correct. This is where the source-first habit comes from.</p></div></li>
+    <li class="reveal"><p class="when">2022 — 2026</p><div><h3>B.Tech, Computer Science · ITM College, RGPV</h3><p>Computer Science and Engineering at the Institute of Technology and Management, Gwalior — Rajiv Gandhi Proudyogiki Vishwavidyalaya.</p></div></li>
+    <li class="reveal"><p class="when">Certified</p><div><h3>AZ-900 · EduSkills · Salesforce Agentblazer</h3><p>Microsoft Certified: Azure Fundamentals (AZ-900), Python Full Stack Developer Virtual Internship (EduSkills Academy), and Salesforce Developer with Agentblazer Champion (SmartBridge).</p></div></li>
+  </ol>
+</section>
 
-      <div class="stack-cards" id="project-stack">
-        <article class="project-card" data-category="ai" style="--i:0">
-          <a class="project-media" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo" aria-label="Mental Health Buddy — watch the demo">
-            <img src="assets/mental-health.webp" width="900" height="636" loading="lazy" decoding="async" alt="Mental Health Buddy showing a quoted source and a fallback reply">
-          </a>
-          <div class="project-body">
-            <p class="mono-label">AI &amp; Retrieval · Demo</p>
-            <h3>Mental Health Buddy</h3>
-            <p class="project-sub">Answers with the passage attached.</p>
-            <p>Source-grounded RAG chatbot that quotes its documents — and admits when they don’t cover a question. Ask, then read the passage behind the answer.</p>
-            <p class="project-tags">Flask · MiniLM · Groq</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo">Watch the demo</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot/blob/main/docs/retrieval-evaluation.md">10-question experiment</a>
-            </div>
-          </div>
-        </article>
+<!-- ================= PRINCIPLES (dark) ================= -->
+<section class="section principles" id="principles">
+  <p class="kicker reveal">05 — Engineering Principles</p>
+  <h2 class="reveal">HOW I WORK.</h2>
+  <p class="principle-stage" aria-live="polite"><span id="principleWord">SHOW SOURCES</span></p>
+  <p class="principle-desc" id="principleDesc">Every AI answer carries the passage it came from, so anyone can verify it in seconds.</p>
+  <div class="principle-btns reveal" role="group" aria-label="Principles">
+    <button type="button" class="is-active" data-word="SHOW SOURCES" data-desc="Every AI answer carries the passage it came from, so anyone can verify it in seconds.">Show sources</button>
+    <button type="button" data-word="ADMIT GAPS" data-desc="When the documents don't cover a question, the tool says so instead of guessing.">Admit gaps</button>
+    <button type="button" data-word="TEST THE EDGES" data-desc="Overlapping bookings, weather timeouts, denied permissions — the edge cases get tests first.">Test the edges</button>
+    <button type="button" data-word="VALIDATE DATA" data-desc="Dashboards are built on checked, validated data — never on numbers nobody traced.">Validate data</button>
+    <button type="button" data-word="ENFORCE ACCESS" data-desc="Role-based permissions decide who can change what, and regression tests keep it that way.">Enforce access</button>
+    <button type="button" data-word="SHIP IT LIVE" data-desc="A live link and open code beat a slide deck. If it isn't deployed, it isn't done.">Ship it live</button>
+  </div>
+</section>
 
-        <article class="project-card" data-category="backend" style="--i:1">
-          <a class="project-media" href="https://aura-salon-booking.sumitg.workers.dev/" aria-label="AURA Salon Booking — open the live app">
-            <img src="assets/aura.webp" width="1280" height="832" loading="lazy" decoding="async" alt="AURA salon booking interface with its appointment form">
-          </a>
-          <div class="project-body">
-            <p class="mono-label">Full-stack · Live</p>
-            <h3>AURA Salon Booking</h3>
-            <p class="project-sub">Real slots, real billing, no double-bookings.</p>
-            <p>Live salon booking and billing app with real-time slots, an admin dashboard, and AI chat. AURA reserves the whole time slot, even for a longer treatment.</p>
-            <p class="project-tags">React · TypeScript · Cloudflare</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://aura-salon-booking.sumitg.workers.dev/">Open live app</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/aura-salon-booking">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/aura-salon-booking/actions/runs/44977663187">27 API checks in CI</a>
-            </div>
-          </div>
-        </article>
+<div class="marquee-zone" aria-hidden="true">
+  <div class="stripe stripe-red"><div class="stripe-track" data-marquee="OPEN TO WORK ■ IMMEDIATE JOINER ■ BENGALURU ■ WILLING TO RELOCATE ■ "></div></div>
+  <div class="stripe stripe-dark"><div class="stripe-track reverse" data-marquee="AI ENGINEER ■ PYTHON DEVELOPER ■ BACKEND ■ DATA / BI ■ FULL-STACK ■ "></div></div>
+</div>
 
-        <article class="project-card" data-category="ai" style="--i:2">
-          <div class="project-media project-media-text" aria-hidden="true">
-            <dl class="technical-preview">
-              <div><dt>Paris</dt><dd>Local retrieval</dd></div>
-              <div><dt>Lisbon</dt><dd>Web search</dd></div>
-              <div><dt>Weather timeout</dt><dd>Itinerary retained</dd></div>
-            </dl>
-          </div>
-          <div class="project-body">
-            <p class="mono-label">AI &amp; Retrieval · Code</p>
-            <h3>Multi-modal Travel Agent</h3>
-            <p class="project-sub">A trip plan that survives a timeout.</p>
-            <p>LangGraph travel agent blending local retrieval, web search, and weather into trip plans — from the first search to places, pictures, and a forecast.</p>
-            <p class="project-tags">Python · LangGraph · ChromaDB · Streamlit</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://github.com/sumitgole011/Multi-modal-travel-agent#offline-workflow-examples">Offline examples</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Multi-modal-travel-agent">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Multi-modal-travel-agent/actions/runs/45011123568">6 checks in CI</a>
-            </div>
-          </div>
-        </article>
+<!-- ================= CONTACT ================= -->
+<footer class="contact" id="contact">
+  <p class="kicker reveal">06 — Get in Touch</p>
+  <h2 class="contact-title reveal">LET'S BUILD<br>SOMETHING<br><em>CHECKABLE.</em></h2>
+  <div class="contact-grid">
+    <p class="contact-sub reveal">Have a role, a project, or a question about any of the work above? I'm immediately available and willing to relocate anywhere for the right team.</p>
+    <div class="contact-card reveal">
+      <p><span>Email</span><a href="mailto:sumitgole011@gmail.com">sumitgole011@gmail.com</a></p>
+      <p><span>Location</span>Bengaluru, India · open to relocate</p>
+      <p><span>Status</span>Open to work · immediate joiner</p>
+      <p><span>Résumé</span><a href="assets/Sumit_Gole.pdf" download data-resume>Download PDF ↓</a></p>
+    </div>
+  </div>
+  <div class="contact-links reveal">
+    <a class="btn btn-red" href="mailto:sumitgole011@gmail.com">Email Me ↗</a>
+    <a class="btn btn-outline" href="https://github.com/sumitgole011" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn btn-outline" href="https://www.linkedin.com/in/sumit-gole011" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-outline" href="https://www.instagram.com/sumit._.g" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Sumit Gole · Bengaluru, India</p>
+    <p>Built from scratch with GSAP motion — and sources.</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+</main>
 
-        <article class="project-card" data-category="backend" style="--i:3">
-          <div class="project-media project-media-text" aria-hidden="true">
-            <dl class="technical-preview">
-              <div><dt>Project owner</dt><dd>Can edit</dd></div>
-              <div><dt>Shared member</dt><dd>Can read</dd></div>
-              <div><dt>Unrelated user</dt><dd>Access denied</dd></div>
-            </dl>
-          </div>
-          <div class="project-body">
-            <p class="mono-label">Backend · Code</p>
-            <h3>Team Task Manager</h3>
-            <p class="project-sub">Who can change what, enforced.</p>
-            <p>Flask task manager with role-based access, assignments, deadlines, and REST APIs. Give a teammate a task — and decide who can change it.</p>
-            <p class="project-tags">Flask · SQLAlchemy · PostgreSQL</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://github.com/sumitgole011/Team-task-Manager#readme">Setup &amp; API docs</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Team-task-Manager">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/Team-task-Manager/actions/runs/44977768708">22 tests in CI</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="analytics" style="--i:4">
-          <a class="project-media" href="https://sumitgole011.github.io/PowerBI-Industry-Analytics-Portfolio/SaaS_Revenue_Churn_Intelligence/dashboard_preview.html" aria-label="Industry Analytics — open the SaaS dashboard preview">
-            <img src="assets/saas.webp" width="1280" height="906" loading="lazy" decoding="async" alt="SaaS dashboard showing revenue, churn, and retention on synthetic data">
-          </a>
-          <div class="project-body">
-            <p class="mono-label">Analytics · Live preview</p>
-            <h3>Industry Analytics Portfolio</h3>
-            <p class="project-sub">Four industries, validated data.</p>
-            <p>Four industry Power BI projects with validated datasets, DAX measures, and interactive dashboard previews. Start with SaaS churn by customer segment.</p>
-            <p class="project-tags">Power BI · DAX · Python</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://sumitgole011.github.io/PowerBI-Industry-Analytics-Portfolio/SaaS_Revenue_Churn_Intelligence/dashboard_preview.html">Open dashboard</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/PowerBI-Industry-Analytics-Portfolio/actions/runs/45029922315">Dataset checks</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="ai" style="--i:5">
-          <div class="project-media project-media-text" aria-hidden="true">
-            <dl class="technical-preview">
-              <div><dt>Video</dt><dd>Transcript fetched</dd></div>
-              <div><dt>Question</dt><dd>RAG retrieval</dd></div>
-              <div><dt>Answer</dt><dd>Grounded in transcript</dd></div>
-            </dl>
-          </div>
-          <div class="project-body">
-            <p class="mono-label">AI &amp; Retrieval · Code</p>
-            <h3>YouTube Transcript Q&amp;A</h3>
-            <p class="project-sub">Ask the video, skip the skimming.</p>
-            <p>Ask questions over YouTube transcripts with RAG retrieval instead of skimming whole videos.</p>
-            <p class="project-tags">Flask · LangChain · ChromaDB</p>
-            <div class="project-actions">
-              <a class="pill pill-solid" href="https://github.com/sumitgole011/YT-Video-Summarizer">GitHub</a>
-              <a class="pill pill-outline" href="https://github.com/sumitgole011/YT-Video-Summarizer/actions/runs/39859625200">Source checks in CI</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Interactive walkthrough -->
-      <div class="trace reveal" aria-labelledby="trace-title">
-        <p class="mono-label">Try the idea</p>
-        <h3 id="trace-title">How does my chatbot answer?</h3>
-        <div class="doors doors-small" role="group" aria-label="Demo questions">
-          <button type="button" class="pill pill-outline" data-scenario="booklet" aria-pressed="true">Ask about relaxation</button>
-          <button type="button" class="pill pill-outline" data-scenario="outside" aria-pressed="false">Ask about Mars</button>
-        </div>
-        <p class="trace-question" id="trace-question">What kind of setting is suggested for practising relaxation?</p>
-        <ol class="trace-steps">
-          <li><span>Find a passage</span><span class="mono-label">TF-IDF + MiniLM</span></li>
-          <li><span>Write an answer</span><span class="mono-label">Groq</span></li>
-          <li><span>Check the quote</span><span class="mono-label">Source text</span></li>
-        </ol>
-        <div class="trace-result" aria-live="polite" aria-atomic="true">
-          <p class="mono-label" id="trace-result-title">Verified source quote</p>
-          <blockquote id="trace-result-text">“Choose a quiet place where you will not be interrupted”</blockquote>
-          <p class="trace-source" id="trace-result-source">The Little Book of Mental Health</p>
-        </div>
-        <a class="pill pill-outline" href="https://github.com/sumitgole011/Mental-Health-RAG-Bot#live-demo">Watch the demo</a>
-      </div>
-
-      <details class="disclosure reveal">
-        <summary>More projects and experiments</summary>
-        <div class="more-list">
-          <div><h3>Retail Revenue &amp; Profit Intelligence</h3><p>Power BI report design on validated synthetic transactions. <a href="https://github.com/sumitgole011/Retail-Revenue-Profit-Intelligence-PowerBI/blob/main/Sumit_Gole_Retail_Intelligence_Dashboard.pdf">Report design</a> · <a href="https://github.com/sumitgole011/Retail-Revenue-Profit-Intelligence-PowerBI/actions/runs/39859487266">Data validation</a></p></div>
-          <div><h3>Go Mart Sales Analysis</h3><p>Excel sales analysis on a credited dataset. <a href="https://github.com/sumitgole011/Go-Mart-Sales-Analysis/blob/main/Dashboard.png">Dashboard screenshot</a> · <a href="https://github.com/sumitgole011/Go-Mart-Sales-Analysis#dataset">Dataset attribution</a></p></div>
-          <div><h3>Design work</h3><p>Posters, podcast thumbnails, and promotional graphics. <a href="https://drive.google.com/drive/folders/1CVQc1uXtNEAsRisSGghcVCkNVV62b0C7">Design samples</a> · <a href="https://www.instagram.com/unscripted.sumit/">Design Instagram</a></p></div>
-        </div>
-      </details>
-
-      <p class="work-all reveal"><a class="pill pill-outline" href="https://github.com/sumitgole011?tab=repositories">All repositories</a></p>
-    </section>
-
-    <!-- ============ STORY ============ -->
-    <section class="section story" id="story" aria-labelledby="story-title">
-      <div class="story-layout">
-        <div class="story-sticky">
-          <p class="mono-label">03 — Story</p>
-          <h2 class="big-heading" id="story-title">
-            <span class="line-ink">From checking</span>
-            <span class="line-grey">answers to shipping</span>
-            <span class="line-grey">them.</span>
-          </h2>
-          <div class="story-year" aria-hidden="true">
-            <span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span><span class="digit"><span class="digit-strip"></span></span>
-          </div>
-          <p class="mono-label story-counter"><span id="story-index">01</span> / 04</p>
-          <div class="story-progress" aria-hidden="true"><span id="story-bar"></span></div>
-        </div>
-        <ol class="story-entries">
-          <li class="story-entry" data-year="2026">
-            <p class="mono-label">Internship · Ethara AI</p>
-            <h3>AI evaluation intern</h3>
-            <p>Evaluated AI answers for accuracy and tested prompts — the experience behind my source-first approach to building AI tools.</p>
-            <a class="text-link" href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a>
-          </li>
-          <li class="story-entry" data-year="2026">
-            <p class="mono-label">Shipped · Live</p>
-            <h3>AURA &amp; Mental Health Buddy</h3>
-            <p>Shipped a live salon booking app on Cloudflare and a source-grounded RAG chatbot that quotes its documents — both with tests and demos you can open.</p>
-            <a class="text-link" href="#projects">See the work</a>
-          </li>
-          <li class="story-entry" data-year="2026">
-            <p class="mono-label">Education · ITM Gwalior</p>
-            <h3>B.Tech, Computer Science</h3>
-            <p>Computer science graduate of the Institute of Technology and Management, Gwalior, class of 2026. Built and shipped the projects above along the way, in public on GitHub.</p>
-            <a class="text-link" href="https://github.com/sumitgole011?tab=repositories">Browse all repositories</a>
-          </li>
-          <li class="story-entry" data-year="2024">
-            <p class="mono-label">The start · GitHub</p>
-            <h3>Coding in public</h3>
-            <p>Started coding in public on GitHub in 2024. Since then: 263 commits, 12 public repos, and a 31-day longest streak.</p>
-            <a class="text-link" href="https://github.com/sumitgole011">GitHub profile</a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Stats strip -->
-    <section class="stats-strip" aria-label="GitHub numbers">
-      <div><strong data-count="263">263</strong><span>commits</span></div>
-      <div><strong data-count="12">12</strong><span>public repos</span></div>
-      <div><strong data-count="313">313</strong><span>contributions, last year</span></div>
-      <div><strong><span data-count="31">31</span>-day</strong><span>longest streak</span></div>
-    </section>
-
-    <!-- ============ CONTACT / FOOTER (black) ============ -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="mono-label reveal"><span class="status-dot" aria-hidden="true"></span> Open to projects &amp; roles</p>
-      <h2 class="big-heading reveal" id="contact-title">
-        <span class="line-ink">Let’s build something</span>
-        <span class="line-grey">you can verify.</span>
-      </h2>
-      <p class="contact-copy reveal">Have a project, a role, or a question about any of the work above? My inbox is open — and yes, I’ll show my sources.</p>
-      <div class="contact-actions reveal">
-        <a class="pill pill-solid" href="mailto:sumitgole011@gmail.com">Email me</a>
-        <button class="pill pill-outline" type="button" id="copy-email" hidden>Copy email</button>
-        <a class="pill pill-outline" href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a>
-      </div>
-      <p class="copy-status mono-label" id="email-feedback" role="status"></p>
-
-      <div class="footer-squares" id="footer-squares" aria-hidden="true"></div>
-
-      <div class="footer-cols">
-        <nav aria-label="Work">
-          <p class="mono-label">Work</p>
-          <a href="#projects">Selected work</a>
-          <a href="https://github.com/sumitgole011?tab=repositories">All repositories</a>
-          <a href="https://aura-salon-booking.sumitg.workers.dev/">AURA live app</a>
-        </nav>
-        <nav aria-label="Navigate">
-          <p class="mono-label">Navigate</p>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#story">Story</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div>
-          <p class="mono-label">Status</p>
-          <p>Bengaluru, India</p>
-          <p id="footer-time">Local time</p>
-          <p><span class="status-dot" aria-hidden="true"></span> Open to work</p>
-        </div>
-        <nav aria-label="Social">
-          <p class="mono-label">Elsewhere</p>
-          <a href="https://github.com/sumitgole011">GitHub</a>
-          <a href="https://www.linkedin.com/in/sumit-gole011/">LinkedIn</a>
-          <a href="https://www.instagram.com/sumit._.g">Instagram</a>
-        </nav>
-      </div>
-      <div class="legal-row mono-label">
-        <span>© <span id="year">2026</span> Sumit Gole</span>
-        <a href="mailto:sumitgole011@gmail.com">sumitgole011@gmail.com</a>
-        <a href="https://github.com/sumitgole011/sumitgole011/tree/main/portfolio">Portfolio source</a>
-        <span>Everything up-to-date</span>
-      </div>
-    </section>
-  </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="portfolio.js"></script>
 </body>
 </html>
