@@ -9,7 +9,8 @@
   /* ---- full-screen menu ---- */
   var menuBtn = document.getElementById("menuBtn");
   var overlay = document.getElementById("menuOverlay");
-  function setMenu(open) {
+  var revealPastHook = null; /* set by the GSAP reveal block below */
+  function setMenu(open, restoreFocus) {
     overlay.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.innerHTML = open ? 'Close <span aria-hidden="true">✕</span>' : 'Menu <span aria-hidden="true">≡</span>';
@@ -22,13 +23,78 @@
           { y: 44, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power3.out", overwrite: true });
       }
-    } else {
-      menuBtn.focus();
+    } else if (restoreFocus !== false) {
+      /* preventScroll: focusing the fixed header button must never
+         yank the page back to the top during anchor navigation. */
+      try { menuBtn.focus({ preventScroll: true }); } catch (err) { menuBtn.focus(); }
     }
   }
   menuBtn.addEventListener("click", function () { setMenu(overlay.hidden); });
   overlay.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
+    /* Anchor handler below performs the scroll; closing here must not
+       restore focus (that scrolls to the header and cancels the jump). */
+    if (e.target.closest("a")) setMenu(false, false);
+  });
+
+  /* ---- in-page anchor navigation ----
+     Explicit scrolling instead of relying on the native hash jump:
+     the reveal failsafe previously called ScrollTrigger.refresh()
+     60ms after every anchor click, which restored the pre-click
+     scroll position and cancelled the CSS smooth-scroll, so the
+     URL changed but the view stayed on the hero. Now: close the
+     menu (releasing the body scroll lock), scrollIntoView with the
+     sections' scroll-margin-top header offset, update the hash via
+     pushState (no native jump), then run the reveal failsafe. */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (!overlay.hidden) setMenu(false, false);
+    if (window.history && history.pushState) history.pushState(null, "", "#" + id);
+    /* Frame-by-frame animated scroll with behavior:"instant" per
+       frame. Native smooth scrolling (CSS scroll-behavior / smooth
+       scrollIntoView) proved unreliable here: it can be cancelled
+       by ScrollTrigger.refresh(), focus changes, or menu close,
+       leaving the hash updated but the view unmoved. Driving
+       scrollTo ourselves cannot be cancelled that way, and a user
+       wheel/touch/key press interrupts it immediately. */
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    var dest = id === "top" ? 0
+      : Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+    if (reduced || !window.requestAnimationFrame) {
+      window.scrollTo({ top: dest, behavior: "instant" });
+    } else {
+      var startY = window.scrollY;
+      var dist = dest - startY;
+      var duration = Math.min(900, Math.max(420, Math.abs(dist) * 0.35));
+      var startT = null;
+      var cancelled = false;
+      var cancel = function () { cancelled = true; };
+      window.addEventListener("wheel", cancel, { passive: true, once: true });
+      window.addEventListener("touchstart", cancel, { passive: true, once: true });
+      window.addEventListener("keydown", cancel, { once: true });
+      var step = function (now) {
+        if (cancelled) return;
+        if (startT === null) startT = now;
+        var t = Math.min(1, (now - startT) / duration);
+        var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: startY + dist * ease, behavior: "instant" });
+        if (t < 1) requestAnimationFrame(step);
+        else if (revealPastHook) revealPastHook();
+      };
+      requestAnimationFrame(step);
+    }
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    try { target.focus({ preventScroll: true }); } catch (err) { /* older browsers */ }
+    if (revealPastHook) {
+      setTimeout(revealPastHook, 60);
+      setTimeout(revealPastHook, 500);
+      setTimeout(revealPastHook, 1100);
+    }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !overlay.hidden) setMenu(false);
@@ -101,17 +167,16 @@
     }
     window.addEventListener("scroll", queueRevealPast, { passive: true });
     window.addEventListener("resize", queueRevealPast);
+    revealPastHook = revealPast;
+    /* NOTE: no ScrollTrigger.refresh() here — calling it during a
+       smooth anchor scroll restores the old scroll position and
+       cancels the jump (the 03464be regression). ScrollTrigger
+       refreshes itself on resize/load; revealPast alone is enough. */
     window.addEventListener("hashchange", function () {
-      ScrollTrigger.refresh(); queueRevealPast();
+      queueRevealPast();
       setTimeout(revealPast, 450); setTimeout(revealPast, 1000);
     });
-    document.addEventListener("click", function (e) {
-      if (e.target.closest('a[href^="#"]')) {
-        setTimeout(function () { ScrollTrigger.refresh(); revealPast(); }, 60);
-        setTimeout(revealPast, 500); setTimeout(revealPast, 1100);
-      }
-    });
-    window.addEventListener("load", function () { ScrollTrigger.refresh(); revealPast(); });
+    window.addEventListener("load", function () { revealPast(); });
     revealPast();
 
     /* philosophy statement brightens word by word while scrolling */

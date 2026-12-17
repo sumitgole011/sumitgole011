@@ -213,7 +213,7 @@ body.menu-open{overflow:hidden}
 }
 
 /* ---------- mobile fixes (2026-12-17 audit) ---------- */
-section[id],footer[id]{scroll-margin-top:5rem}
+section[id],footer[id],main[id]{scroll-margin-top:5rem}
 @media (max-width:900px){
   .site-head{background:rgba(10,5,5,.97)}
   .hero{min-height:auto;padding-top:6.2rem;gap:1.2rem}
