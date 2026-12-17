@@ -67,12 +67,52 @@
 
   /* ---- scroll reveals ---- */
   if (hasGsap && window.ScrollTrigger && !reduced) {
+    var revealTweens = [];
     document.querySelectorAll(".reveal").forEach(function (el) {
-      gsap.from(el, {
-        y: 42, opacity: 0, duration: 0.85, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 88%" }
+      revealTweens.push({
+        el: el,
+        tween: gsap.from(el, {
+          y: 42, opacity: 0, duration: 0.85, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 95%", once: true }
+        })
       });
     });
+
+    /* Failsafe: anchor jumps / fast scrolls can skip ScrollTrigger's
+       enter event, leaving pre-hidden (.from) content invisible.
+       Anything in or past the viewport gets revealed regardless. */
+    var revealTicking = false;
+    function revealPast() {
+      revealTicking = false;
+      var limit = window.innerHeight * 0.98;
+      revealTweens.forEach(function (item) {
+        if (item.tween.progress() > 0) return;
+        var rect = item.el.getBoundingClientRect();
+        if (rect.bottom < 0) item.tween.progress(1);       /* jumped past it */
+        else if (rect.top < limit) item.tween.play();       /* in view now */
+      });
+      var philEl = document.getElementById("philosophyText");
+      if (philEl && philEl.getBoundingClientRect().bottom < window.innerHeight * 0.45) {
+        gsap.set(philEl.querySelectorAll(".word"), { opacity: 1 });
+      }
+    }
+    function queueRevealPast() {
+      if (!revealTicking) { revealTicking = true; requestAnimationFrame(revealPast); }
+    }
+    window.addEventListener("scroll", queueRevealPast, { passive: true });
+    window.addEventListener("resize", queueRevealPast);
+    window.addEventListener("hashchange", function () {
+      ScrollTrigger.refresh(); queueRevealPast();
+      setTimeout(revealPast, 450); setTimeout(revealPast, 1000);
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest('a[href^="#"]')) {
+        setTimeout(function () { ScrollTrigger.refresh(); revealPast(); }, 60);
+        setTimeout(revealPast, 500); setTimeout(revealPast, 1100);
+      }
+    });
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); revealPast(); });
+    revealPast();
 
     /* philosophy statement brightens word by word while scrolling */
     var phil = document.getElementById("philosophyText");
@@ -92,10 +132,14 @@
         { scale: 1, opacity: 1, ease: "none",
           scrollTrigger: { trigger: "#architecture", start: "top 65%", end: "+=55%", scrub: true, pin: false } });
     } else {
-      gsap.from("#archCard", {
-        scale: 0.94, opacity: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: "#archCard", start: "top 85%" }
+      revealTweens.push({
+        el: document.getElementById("archCard"),
+        tween: gsap.from("#archCard", {
+          scale: 0.94, opacity: 0, duration: 0.8, ease: "power3.out",
+          scrollTrigger: { trigger: "#archCard", start: "top 95%", once: true }
+        })
       });
+      revealPast();
     }
   }
 

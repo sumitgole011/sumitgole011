@@ -203,6 +203,7 @@ body.menu-open{overflow:hidden}
   .stack-wrap.is-list .stack-card{grid-template-columns:1fr}
   .hero-name .line{font-size:clamp(3.6rem,19vw,6rem)}
   .btn{padding:.8rem 1.25rem}
+  .hero-cta .btn{font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -223,7 +224,7 @@ section[id],footer[id]{scroll-margin-top:5rem}
   .eyebrow .dot{margin-top:.32rem}
   .hero-sub,.stat-chips li{color:#f2e8e1;text-shadow:0 1px 10px rgba(0,0,0,.85)}
   .hero-links a{display:inline-block;padding:.7rem .4rem;min-height:44px}
-  .hero-cta .btn{flex:1 1 42%;text-align:center}
+  .hero-cta .btn{flex:1 1 42%;text-align:center;white-space:nowrap;padding-left:.9rem;padding-right:.9rem}
   .hero-cta .btn:last-child{flex-basis:100%}
   .hero-photo{width:min(100%,430px);height:min(56svh,500px);max-height:none;margin:0 auto;
     border-radius:18px;background:#2b0d08;align-self:center;
