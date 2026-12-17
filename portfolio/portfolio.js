@@ -65,25 +65,71 @@
     var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     var dest = id === "top" ? 0
       : Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+    /* Mobile Contact landing. Measure with offsetTop (layout position,
+       immune to transforms): on a cold first jump the .reveal elements
+       still carry GSAP's from-state translateY(42px), so rect-based
+       maths overshoots the destination by 42px and the heading lands
+       clipped under the fixed header (live defect, db20dac). Warm
+       jumps measured correctly because the reveals had played.
+       Cap the destination so the full heading always clears the
+       header, then re-check after landing in case late font/image
+       layout shifts moved things during the scroll. */
+    var settleContact = null;
     if (id === "contact" && window.innerWidth <= 900) {
+      var docTop = function (el) {
+        var y = 0;
+        while (el) { y += el.offsetTop || 0; el = el.offsetParent; }
+        return y;
+      };
       var links = target.querySelector(".contact-links");
+      var title = target.querySelector(".contact-title");
+      var head = document.querySelector(".site-head");
+      var headerBottom = head ? head.getBoundingClientRect().bottom : 0;
       if (links) {
-        /* land higher than the bare minimum so the contact heading's
-           first lines show under the header too, while all four
-           buttons stay in a 393x852 viewport (bottom ~722px) */
-        var linksDest = links.getBoundingClientRect().top + window.scrollY
+        var linksDest = docTop(links)
           - Math.min(620, window.innerHeight * 0.73);
         dest = Math.max(dest, linksDest);
       }
+      if (title) {
+        dest = Math.min(dest, Math.max(0, docTop(title) - headerBottom - 12));
+      }
+      var landedY = dest;
+      settleContact = function (cancelled) {
+        if (cancelled || location.hash !== "#contact") return;
+        if (Math.abs(window.scrollY - landedY) > 2) return; /* user moved */
+        if (!title) return;
+        var titleTop = title.getBoundingClientRect().top;
+        var shift = 0;
+        if (titleTop < headerBottom + 8) {
+          shift = titleTop - (headerBottom + 12); /* scroll back up */
+        } else if (links) {
+          var btnBottom = 0;
+          links.querySelectorAll(".btn").forEach(function (b) {
+            btnBottom = Math.max(btnBottom, b.getBoundingClientRect().bottom);
+          });
+          var room = titleTop - (headerBottom + 12);
+          if (btnBottom > window.innerHeight - 8 && room > 0) {
+            shift = Math.min(btnBottom - (window.innerHeight - 8), room);
+          }
+        }
+        if (shift) {
+          landedY = Math.max(0, window.scrollY + shift);
+          window.scrollTo({ top: landedY, behavior: "instant" });
+        }
+      };
     }
+    var cancelled = false;
     if (reduced || !window.requestAnimationFrame) {
       window.scrollTo({ top: dest, behavior: "instant" });
+      if (settleContact) {
+        settleContact(false);
+        setTimeout(function () { settleContact(false); }, 400);
+      }
     } else {
       var startY = window.scrollY;
       var dist = dest - startY;
       var duration = Math.min(900, Math.max(420, Math.abs(dist) * 0.35));
       var startT = null;
-      var cancelled = false;
       var cancel = function () { cancelled = true; };
       window.addEventListener("wheel", cancel, { passive: true, once: true });
       window.addEventListener("touchstart", cancel, { passive: true, once: true });
@@ -95,7 +141,14 @@
         var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         window.scrollTo({ top: startY + dist * ease, behavior: "instant" });
         if (t < 1) requestAnimationFrame(step);
-        else if (revealPastHook) revealPastHook();
+        else {
+          if (revealPastHook) revealPastHook();
+          if (settleContact) {
+            settleContact(cancelled);
+            setTimeout(function () { settleContact(cancelled); }, 400);
+            setTimeout(function () { settleContact(cancelled); }, 1000);
+          }
+        }
       };
       requestAnimationFrame(step);
     }
