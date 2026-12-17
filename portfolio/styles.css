@@ -250,3 +250,119 @@ section[id],footer[id],main[id]{scroll-margin-top:5rem}
   .eyebrow-sep{display:none}
   .eyebrow-text{display:block}
 }
+
+/* ---------- motion layer (2026-12-17 "more animation" pass) ---------- */
+#scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:101;pointer-events:none;
+  background:linear-gradient(90deg,var(--red),var(--yellow));transform:scaleX(0);transform-origin:0 50%}
+.dot{animation:dotPulse 1.8s ease-in-out infinite}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(46,230,107,.28)}
+  50%{box-shadow:0 0 0 8px rgba(46,230,107,.05)}
+}
+.brand-squares i{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover .brand-squares i{transform:rotate(90deg) scale(.82)}
+.hero-name .char{cursor:default;will-change:transform}
+.hero-photo{will-change:transform}
+.hero-photo img{will-change:transform}
+
+/* magnetic buttons + hover fill (transform driven by GSAP) */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yellow);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:hover{color:#160b06}
+.btn.magnetic{transition:background .15s ease,color .15s ease,border-color .15s ease}
+.contact-links .btn-outline:hover,.hero-cta .btn-outline:hover{color:#160b06;border-color:var(--yellow)}
+
+/* menu: background sweep + number slide + foot stagger */
+.menu-overlay::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,230,0,.13) 50%,transparent 70%);
+  transform:translateX(-110%);animation:menuSweep .9s ease-out .05s forwards}
+@keyframes menuSweep{to{transform:translateX(110%)}}
+.menu-overlay nav a span{display:inline-block;animation:menuNum .6s cubic-bezier(.22,1,.36,1) both}
+.menu-overlay nav a:nth-child(1) span{animation-delay:.05s}
+.menu-overlay nav a:nth-child(2) span{animation-delay:.11s}
+.menu-overlay nav a:nth-child(3) span{animation-delay:.17s}
+.menu-overlay nav a:nth-child(4) span{animation-delay:.23s}
+.menu-overlay nav a:nth-child(5) span{animation-delay:.29s}
+.menu-overlay nav a:nth-child(6) span{animation-delay:.35s}
+@keyframes menuNum{from{transform:translateX(-26px);opacity:0}to{transform:translateX(0);opacity:1}}
+.menu-overlay nav a{transition:transform .25s ease,color .2s ease}
+.menu-overlay nav a:hover{transform:translateX(14px)}
+.menu-foot a{animation:menuFoot .55s ease-out both}
+.menu-foot a:nth-child(2){animation-delay:.12s}
+.menu-foot a:nth-child(3){animation-delay:.2s}
+.menu-foot a:nth-child(4){animation-delay:.28s}
+@keyframes menuFoot{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* stack + project hover depth */
+.stack-card{will-change:transform}
+.stack-card:hover{box-shadow:10px 12px 0 var(--brown)}
+.project-card{will-change:transform}
+.project-media img{will-change:transform}
+.project-links a{transition:transform .2s ease,background .2s ease}
+.project-links a:hover{transform:translateY(-2px)}
+
+/* RAG pipeline flow pulse */
+.pipeline{position:relative}
+.pipeline li{transition:border-color .3s ease,background .3s ease,transform .3s ease}
+.pipeline li.is-lit{border-color:var(--yellow);background:rgba(255,230,0,.09);transform:translateY(-3px)}
+.pipeline li.is-lit span{background:var(--yellow);color:#160b06;transform:scale(1.14)}
+.pipeline span{transition:transform .3s ease,background .3s ease}
+.flow-dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--yellow);box-shadow:0 0 0 5px rgba(255,230,0,.25),0 0 18px rgba(255,230,0,.8);
+  opacity:0;pointer-events:none;z-index:3}
+
+/* principles stage */
+.principle-stage{perspective:700px}
+#principleWord{display:inline-block;will-change:transform}
+.principle-btns button{transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.principle-btns button:hover{transform:translateY(-2px)}
+.principle-btns button:active{transform:translateY(0) scale(.97)}
+
+/* timeline + contact micro-motion */
+.timeline li{transition:transform .3s ease}
+@media (hover:hover) and (pointer:fine){
+  .timeline li:hover{transform:translateX(10px)}
+}
+.contact-title em{display:inline-block;animation:checkableGlow 3.2s ease-in-out infinite}
+@keyframes checkableGlow{
+  0%,100%{text-shadow:0 0 0 rgba(224,30,30,0)}
+  50%{text-shadow:0 0 26px rgba(224,30,30,.55)}
+}
+
+/* desktop cursor glow + red squares trail */
+.cursor-glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;
+  border-radius:50%;pointer-events:none;z-index:65;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(224,30,30,.20),rgba(224,30,30,.06) 45%,transparent 68%)}
+.trail-square{position:fixed;z-index:66;pointer-events:none;border:2px solid var(--red);
+  border-radius:2px;transform:translate(-50%,-50%)}
+.trail-square.is-yellow{border-color:var(--yellow)}
+@media (pointer:coarse){
+  .cursor-glow,.trail-square{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #scrollProgress{display:none}
+  .cursor-glow,.trail-square{display:none}
+  .pipeline li.is-lit{transform:none}
+}
+
+/* ---------- hero cut-out alignment (2026-12-17) ----------
+   Portrait is now a true alpha cut-out (background removed), so it
+   floats over the smoke with no rectangular edges. Anchored to the
+   hero's bottom-right on desktop with the full head/shoulders above
+   the fold; on mobile it sits top-right beside the name so the face
+   is in the first screenful. Copy stays above it (z-index 2). */
+.hero-photo{position:absolute;z-index:1;right:clamp(.5rem,2.5vw,2.5rem);top:clamp(6.5rem,15svh,9.5rem);
+  width:min(37vw,540px);max-height:none;overflow:visible;pointer-events:none;
+  -webkit-mask-image:none;mask-image:none}
+.hero-photo img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(-20px 10px 28px rgba(224,30,30,.38)) drop-shadow(0 18px 30px rgba(0,0,0,.55));
+  -webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 76%,transparent 99%)}
+.hero-photo::after{content:none}
+@media (max-width:900px){
+  .hero-photo{width:min(47vw,196px);right:-.35rem;top:7.4rem;bottom:auto;margin:0;
+    height:auto;background:transparent;border-radius:0}
+  .hero-photo img{position:static;width:100%;height:auto}
+  .hero-copy{padding-bottom:2.2rem}
+}
