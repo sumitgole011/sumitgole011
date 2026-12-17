@@ -24,12 +24,16 @@
       "url": "https://www.instagram.com/sumit._.g"
     },
     {
-      "label": "GitHub",
-      "url": "https://github.com/sumitgole011"
-    },
-    {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/sumit-gole011/"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://sumitgole011.github.io/sumitgole011/"
+    },
+    {
+      "label": "Her Garden",
+      "url": "https://sumitgole011.github.io/her-garden/?reel"
     },
     {
       "label": "Email",
@@ -40,7 +44,7 @@
   "name": "SUMIT",
   "projects": [
     {
-      "description": "RAG chatbot that quotes its documents — and admits when they don't cover a question.",
+      "description": "RAG chatbot that quotes its documents \u2014 and admits when they don't cover a question.",
       "language": "Python",
       "name": "Mental-Health-RAG-Bot",
       "tags": [
